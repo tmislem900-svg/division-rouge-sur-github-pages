@@ -705,6 +705,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html.pcv body{width:var
 #dds .cgrid2{grid-template-columns:1fr}#dds .kpi b{font-size:22px;white-space:nowrap}#dds .tbl td{font-family:inherit}html.pcv main{padding-left:18px;padding-right:18px;padding-bottom:calc(80px*var(--iz,1) + 10px)}html.pcv nav button{min-height:calc(68px*var(--iz,1));font-size:calc(14px*var(--iz,1));gap:calc(4px*var(--iz,1))}html.pcv nav button svg{width:calc(26px*var(--iz,1));height:calc(26px*var(--iz,1))}html.pcv nav .ind{height:calc(3px*var(--iz,1))}html.pcv #top{padding-left:18px;padding-right:18px}
 html.pcv .pcd small{font-size:11.5px}html.pcv .pop .pl2{display:none}html.pop .pop .pl1{display:none}.pop .pl1{display:none}html.pcv .pop .pl1{display:block}html.pcv .pop button b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15}html.pcv .pop button{padding:6px 7px;gap:6px}
 html.pcv nav{left:50%;right:auto;width:var(--bw,1366px);transform:translateX(-50%)}
+.vmic{flex:none;min-width:44px;min-height:44px}.vmic.vmic.vmic.on{border-color:var(--red);background:var(--red);color:#fff}.vrow{display:flex;gap:8px;align-items:center}.vrow input{flex:1;min-width:0}
+#vxb{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(560px,94vw);padding:10px 12px 10px 16px;border-radius:18px;background:#17130f;border:1px solid var(--red);box-shadow:0 12px 40px rgba(0,0,0,.6);color:var(--ink);font-size:15px;font-weight:700;line-height:1.35}
+#vxb i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--red);animation:vxp 1.1s ease-in-out infinite}#vxb span{min-width:0}#vxb button{flex:none;min-height:44px}#vxb.ms{border-color:var(--gold);font-weight:600}@keyframes vxp{50%{opacity:.25;transform:scale(.7)}}
+html.pcv #vxb{bottom:calc(var(--bw,1366px)*.24);max-width:calc(var(--bw,1366px)*.92);font-size:calc(var(--bw,1366px)*.039);gap:calc(var(--bw,1366px)*.03);padding:calc(var(--bw,1366px)*.025) calc(var(--bw,1366px)*.03);border-width:calc(var(--bw,1366px)*.003);border-radius:calc(var(--bw,1366px)*.045)}html.pcv #vxb button{font-size:calc(var(--bw,1366px)*.039);min-height:calc(var(--bw,1366px)*.112);padding:0 calc(var(--bw,1366px)*.04);border-radius:calc(var(--bw,1366px)*.03)}html.pcv #vxb i{width:calc(var(--bw,1366px)*.03);height:calc(var(--bw,1366px)*.03)}
 .prfree{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}.prfree textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:58px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:15px/1.4 inherit;font-family:inherit;padding:10px 12px}.prfree textarea:focus{outline:none;border-color:var(--gold)}
 .prfb{display:flex;gap:8px;justify-content:flex-end}.prfb .chip.on{border-color:var(--red);color:var(--red)}.prsg{display:block;margin:4px 0 6px}
 .prme,.prjr{border-left:3px solid var(--gold);padding:6px 10px;margin:8px 0;background:rgba(201,162,60,.06);border-radius:0 10px 10px 0}.prjr{border-color:#2f6fe0;background:rgba(47,111,224,.08)}.prme small,.prjr small{color:var(--dim);font-size:12px}.prme p,.prjr p{margin:2px 0 0}
@@ -1006,7 +1010,7 @@ try{const old=localStorage.getItem(KEY);if(old&&!localStorage.getItem(SK(1))){co
 /* ================= audio ================= */
 const SND={ctx:null,on:true,crowd:null,nb:null};
 try{SND.on=localStorage.getItem(KEY+'-snd')!=='0'}catch(e){}
-function ac(){if(!SND.ctx){try{SND.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume().catch(()=>{});return SND.ctx}
+function ac(){if(VOX.on)return null;if(!SND.ctx){try{SND.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(SND.ctx&&SND.ctx.state!=='running'&&SND.ctx.state!=='closed')SND.ctx.resume().catch(()=>{});return SND.ctx}
 function env(g,t,a,v,d){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d)}
 function osc(type,f,t,d,v,dest){const c=SND.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);env(g,t,.01,v,d);o.connect(g).connect(dest||c.destination);o.start(t);o.stop(t+d+.05);return o}
 function noiseBuf(){if(SND.nb)return SND.nb;const c=SND.ctx,b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;return SND.nb=b}
@@ -1046,7 +1050,7 @@ function ambSet(k){AMB.k=k;try{localStorage.setItem(KEY+'-amb',k)}catch(e){}ambS
 /* music: dark pulse, 96 bpm (conservée, remplacée par les ambiances) */
 const MUS={timer:null,g:null,next:0,st:0,vol:.5,t0:0};
 const ROOTS=[55,43.65,65.41,49];
-function music(on,vol){
+function music(on,vol){if(VOX.on){VOX.mu=[on,vol];return}
  if(vol!=null)AMB.vol=vol>=.5?.55:.4;
  if(!on||!SND.on||!ac()){ambStop();return}
  if(AMB.g){AMB.g.gain.linearRampToValueAtTime(AMB.vol,SND.ctx.currentTime+.8);return}
@@ -1186,7 +1190,7 @@ const SW=['#e0283f','#7a1220','#f08a24','#fcd116','#e3a93b','#00843d','#2faee0',
 function createView(){const d=cdraft,cl={s:(d.s||'???').toUpperCase(),c1:d.c1,c2:d.c2};
  return `<div class="scr"><div class="ph"><button class="back" id="tomenu">‹ Menu</button><h2 style="font-size:clamp(24px,calc(var(--vw,1vw)*6),34px)">Créer un club</h2></div>
  <div class="cwrap ${anim?'anim':''}"><div class="cprev st">${crewSVG(d.c1,d.c2)}<div class="nm"><span id="cpc">${crest(cl)}</span><b id="cpn">${esc(d.n||'Ton club')}</b></div></div>
- <div class="card st"><label for="cname">Nom du club</label><input type="text" id="cname" maxlength="26" value="${esc(d.n)}" placeholder="Ex. : FC Étoile Rouge" autocomplete="off">
+ <div class="card st"><label for="cname">Nom du club</label><div class="vrow"><input type="text" id="cname" maxlength="26" value="${esc(d.n)}" placeholder="Ex. : FC Étoile Rouge" autocomplete="off">${micB('cname')}</div>
  <label for="ccode">Abréviation (3 lettres)</label><input type="text" id="ccode" maxlength="3" value="${esc(d.s)}" placeholder="ER" autocomplete="off">
  <span class="lab2">Couleur principale</span><div class="sw">${SW.map(c=>`<button class="swb ${d.c1===c?'on':''}" data-c1="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div>
  <span class="lab2">Couleur secondaire</span><div class="sw">${SW.map(c=>`<button class="swb ${d.c2===c?'on':''}" data-c2="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div>
@@ -1332,7 +1336,7 @@ document.addEventListener('click',ev=>{
  if(d.draw){showDraw();return}
  if(d.slk){const q=(S.soc||[]).find(x=>x.i===+d.slk);if(q){q.lk=q.lk?0:1;save();anim=false;render()}return}
  if(d.sco){SOCO=SOCO===+d.sco?null:+d.sco;anim=false;render();const i=$('#socc'+d.sco);if(i)i.focus();return}
- if(d.scm){const q=(S.soc||[]).find(x=>x.i===+d.scm),i=$('#socc'+d.scm),t=i?i.value.trim().slice(0,140):'';if(q&&t){q.c.push([socAcc('me').h,t,0]);q.n++;save();anim=false;render()}return}
+ if(d.scm){const q=(S.soc||[]).find(x=>x.i===+d.scm),i=$('#socc'+d.scm),t=i?i.value.trim().slice(0,1000):'';if(q&&t){q.c.push([socAcc('me').h,t,0]);q.n++;save();anim=false;render()}return}
  if(d.tix){const F=finEnsure();F.tix=clamp(F.tix+ +d.tix,5,250);sfx('tap');save();anim=false;render();return}
  if(d.spn){spPick(+d.spn);return}
  if(d.stx){if(confirm('Lancer ces travaux ?'))stxStart(+d.stx);return}
@@ -1536,7 +1540,7 @@ function loop(ts){
   if(LM.pause>0)LM.pause-=dt*Math.min(LM.spd,2);
   else{LM.acc+=dt*1.5*LM.spd;
    while(LM.acc>=1&&!LM.halt&&!LM.scn&&LM.pause<=0&&!LM.done){LM.acc-=1;step(LM.M).forEach(e=>onEv(e));liveTick();chantTick(LM.M);
-    if(LM.M.m===45){LM.halt=true;feed(45,'Mi-temps.');sfx('whistle3');crowd(false);$('#pnl').innerHTML=`<div class="panel"><p style="margin:0;color:var(--red);font-weight:800">Mi-temps</p><p class="big" style="margin:6px 0">${LM.M.gh} – ${LM.M.ga}</p><p class="dim" style="margin:0">Change le style de jeu si besoin, puis relance.</p>${S.cm||isI()&&!NT?`<p style="margin:10px 0 4px;font-weight:700">Causerie</p><div class="row" style="justify-content:center"><button class="chip" data-tk="enc">Encourager</button><button class="chip" data-tk="ton">Hausser le ton</button><button class="chip" data-tk="calm">Rester calme</button></div><p class="dim" id="tkres" style="margin:4px 0 0;font-size:12px"></p>`:''}<div class="row"><button class="btn red" id="resume">2e mi-temps</button></div></div>`}
+    if(LM.M.m===45){LM.halt=true;feed(45,'Mi-temps.');sfx('whistle3');crowd(false);$('#pnl').innerHTML=`<div class="panel"><p style="margin:0;color:var(--red);font-weight:800">Mi-temps</p><p class="big" style="margin:6px 0">${LM.M.gh} – ${LM.M.ga}</p><p class="dim" style="margin:0">Change le style de jeu si besoin, puis relance.</p>${S.cm||isI()&&!NT?`<p style="margin:10px 0 4px;font-weight:700">Causerie</p><div class="row" style="justify-content:center"><button class="chip" data-tk="enc">Encourager</button><button class="chip" data-tk="ton">Hausser le ton</button><button class="chip" data-tk="calm">Rester calme</button></div><div class="xfree" id="tkf"><textarea id="tktxt" rows="2" maxlength="4000" placeholder="Ou parle à tes joueurs…"></textarea>${micB('tktxt')}<button class="btn red" data-tkfree="1">Dire</button></div><p class="dim" id="tkres" style="margin:4px 0 0;font-size:12px"></p>`:''}<div class="row"><button class="btn red" id="resume">2e mi-temps</button></div></div>`}
     if(LM.M.m>=(LM.M.xt?120:90)){if(xtNeed(LM.M)){xtStart(LM.M);break}finish();break}
     if(LM.scOn&&!LM.halt){const t=LM.plan.find(x=>x.m===LM.M.m);if(t){LM.plan=LM.plan.filter(x=>x!==t);startScn(t);break}}}}}
  if(LM.halt&&!LM.resumed){}
@@ -2078,7 +2082,7 @@ function endModalC(){const e=S.end,ch=S.clubs[e.champ],won=e.champ===S.me;
 
 /* --- calendrier & interventions --- */
 function mor(list,dv){list.forEach(p=>p.frm=clamp((p.frm||0)+dv,-2,2))}
-function pbAdd(me,op){S.pb=S.pb||{me:0,op:0};S.pb.me+=me;S.pb.op+=op}
+function pbAdd(me,op){if(isI()){const W=wE();if(!pbGet())W.pb={key:wKey(),me:0,op:0};W.pb.me+=me;W.pb.op+=op;return}S.pb=S.pb||{me:0,op:0};S.pb.me+=me;S.pb.op+=op}
 function lastForm(){const L=[];for(const h of S.myRes||[])L.push(h);return L.slice(-3)}
 const EVS=[
  [6,()=>{const xi=S.clubs[S.me].xi.map(P).filter(p=>p&&!p.inj);const p=pick(xi);if(!p)return null;
@@ -2146,7 +2150,7 @@ function closeCal(go){if(!CAL)return;clearTimeout(CAL.tmr);CAL=null;const o=$('#
  if(S.end){sfx(S.end.champ===S.me||S.end.won.length?'champ':'braam');if(S.end.won.length&&!RM)burst([S.clubs[S.me].c1,S.clubs[S.me].c2,'#e3a93b'],200)}}
 
 /* --- conférence de presse --- */
-function pcCtx(){const n=nextMine();if(!n)return null;const me=S.clubs[S.me],op=S.clubs[n.f[0]===S.me?n.f[1]:n.f[0]],home=n.f[0]===S.me;
+function pcCtx(){if(isI())return wPcCtx();const n=nextMine();if(!n)return null;const me=S.clubs[S.me],op=S.clubs[n.f[0]===S.me?n.f[1]:n.f[0]],home=n.f[0]===S.me;
  const sq=squad(S.me),inj=sq.filter(p=>p.inj).map(p=>p.n);
  const T=ltable(me.lg),myr=T.find(r=>r.c===S.me)||{j:0,pts:0,bp:0,bc:0,v:0,n:0,d:0},played=myr.j;
  let pos=null,opos=null,md=null,lgN=S.lgs[me.lg].n;
@@ -2161,7 +2165,7 @@ function pcCtx(){const n=nextMine();if(!n)return null;const me=S.clubs[S.me],op=
  const pre=played===0&&S.pre&&S.pre.fx?S.pre.fx.filter(f=>f.res).map(f=>f.res):[];
  const first=ML.length===0,phase=played===0?'début de saison (aucun match de championnat joué)':played<6?'début de saison':played<(S.lgs[me.lg].teams.length-1)*2-6?'milieu de saison':'fin de saison';
  return{n,me,op,home,star,starG,starLead,inj,pos,opos,md,lgN,played,pts:myr.pts,gd:myr.bp-myr.bc,rec:`${myr.v}V ${myr.n}N ${myr.d}D`,fav,ko,comp:itName(n.it),ser,last,h2h,pre,first,phase}}
-function pcFacts(c){const F=[`Match : ${c.comp}, ${c.home?'à domicile':'à l\'extérieur'} contre ${c.op.n}.`,`Moment : ${c.phase}${c.md?`, journée ${c.md} du championnat`:''}. Matchs de championnat déjà joués par ${c.me.n} cette saison : ${c.played}.`];
+function pcFacts(c){if(c.intl)return wPcFacts(c);const F=[`Match : ${c.comp}, ${c.home?'à domicile':'à l\'extérieur'} contre ${c.op.n}.`,`Moment : ${c.phase}${c.md?`, journée ${c.md} du championnat`:''}. Matchs de championnat déjà joués par ${c.me.n} cette saison : ${c.played}.`];
  if(c.first)F.push(`C'est le tout premier match officiel de la saison pour ${c.me.n}.`);
  if(c.pre.length)F.push(`Matchs amicaux de préparation : ${c.pre.map(r=>r[0]+'-'+r[1]).join(', ')}.`);
  if(c.pos)F.push(`Classement réel : ${c.me.n} ${c.pos}e (${c.pts} pts, ${c.rec}, différence ${c.gd>0?'+':''}${c.gd})${c.opos?`, ${c.op.n} ${c.opos}e`:''}.`);
@@ -2175,7 +2179,7 @@ function pcFacts(c){const F=[`Match : ${c.comp}, ${c.home?'à domicile':'à l\'e
  F.push(`Blessés : ${c.inj.slice(0,3).join(', ')||'aucun'}. Objectif du club : ${objective().t}.`);
  {const rv=xRivTxt(c.op.i);if(rv)F.push(rv)}
  return F.join('\n')}
-function pcTpl(c){const A=(con,pru,pro)=>[{t:con,ton:'confiant'},{t:pru,ton:'prudent'},{t:pro,ton:'provoc'}],op=c.op.n,Q=[];xRivQ(c,A,Q);
+function pcTpl(c){if(c.intl)return wPcTpl(c);const A=(con,pru,pro)=>[{t:con,ton:'confiant'},{t:pru,ton:'prudent'},{t:pro,ton:'provoc'}],op=c.op.n,Q=[];xRivQ(c,A,Q);
  Q.push(c.fav>2?{q:`Vous êtes clairement favoris face à ${op}. Ce statut vous pèse ?`,r:A('Non, on l\'assume. On veut gagner avec la manière.','Il n\'y a pas de petit adversaire, on doit rester humbles.',`Favoris ? On va surtout leur montrer qui commande.`),ti:`${c.me.s} : « On va leur montrer qui commande »`}
   :c.fav<-2?{q:`${op} part avec les faveurs des pronostics. Vous croyez à l'exploit ?`,r:A('Oui. On a les armes pour les faire tomber.','On va jouer notre carte, sans se mettre de pression.',`Les pronostics, je m'en fiche. Ils vont souffrir.`),ti:`« Ils vont souffrir » : l'entraîneur de ${c.me.n} met le feu`}
   :{q:`Un match très équilibré s'annonce contre ${op}. Où se fera la différence ?`,r:A('Dans l\'intensité. On sera prêts.','Sur les détails, les coups de pied arrêtés, la concentration.',`Dans la tête. Et on est plus forts dans la tête.`),ti:`${c.me.n} se dit « plus fort dans la tête »`});
@@ -2203,8 +2207,8 @@ function pcBad(c,txt){const x=String(txt).toLowerCase();
  if(!c.ser.includes('D')&&/défaite/.test(x)&&!/(peur|éviter|perdre)/.test(x))return true;
  return false}
 function pcAI(c){const ai=AI.s;if(!AI.on||!ai||AI.off||Date.now()<AI.cool)return Promise.resolve(null);
- const prompt=`Tu écris les questions d'une conférence de presse d'avant-match pour un jeu vidéo de football (saison ${seasonL()}).
-Entraîneur interrogé : celui de ${c.me.n}.
+ const prompt=`Tu écris les questions d'une conférence de presse d'avant-match pour un jeu vidéo de football ${c.intl?'':` (saison ${seasonL()})`}.
+Interrogé : ${pcName(c)}.
 FAITS RÉELS DE LA PARTIE (les seuls que tu peux utiliser) :
 ${pcFacts(c)}
 RÈGLES DE COHÉRENCE, obligatoires :
@@ -2212,7 +2216,7 @@ RÈGLES DE COHÉRENCE, obligatoires :
 - Si aucun classement n'est donné, ne parle ni de classement ni de place.
 - Si c'est le premier match de la saison, ne parle ni de série ni de dernier match.
 - Les questions doivent correspondre au moment de la saison indiqué.
-${xRivTxt(c.op.i)?'Ce match est un DERBY : au moins 2 des 3 questions doivent porter sur la rivalité, l\'ambiance, la pression des supporters et le prestige en jeu. ':''}Écris exactement 3 questions variées, précises et vivantes, posées par des médias FICTIFS. Pour chaque question, 3 réponses possibles de l'entraîneur : une "confiant", une "prudent", une "provoc" (provocatrice, qui fera parler). Ajoute "titre" : le titre de presse si l'entraîneur choisit la réponse provoc.
+${(c.intl?c.riv:xRivTxt(c.op.i))?'Ce match est un DERBY : au moins 2 des 3 questions doivent porter sur la rivalité, l\'ambiance, la pression des supporters et le prestige en jeu. ':''}Écris exactement 3 questions variées, précises et vivantes, posées par des médias FICTIFS. Pour chaque question, 3 réponses possibles de l'entraîneur : une "confiant", une "prudent", une "provoc" (provocatrice, qui fera parler). Ajoute "titre" : le titre de presse si l'entraîneur choisit la réponse provoc.
 Français, phrases courtes.
 Réponds uniquement en JSON : {"questions":[{"media":"","q":"","r":[{"t":"","ton":"confiant"},{"t":"","ton":"prudent"},{"t":"","ton":"provoc"}],"titre":""}]}`;
  return aiCall(()=>ai.json(prompt,{modelTier:'default'}),22000).then(v=>{const qs=v&&Array.isArray(v.questions)?v.questions:null;if(!qs)return null;
@@ -2229,14 +2233,14 @@ function openPress(){const c=pcCtx();if(!c)return;PR={c,qs:null,i:0,ans:[],ai:fa
  document.body.appendChild(ov);document.body.style.overflow='hidden';sfx('braam');
  ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pa!=null)pressAns(+b.dataset.pa);
-  if(b.id==='prsend')pressFree();if(b.id==='prmic')pressMic();
+  if(b.id==='prsend')pressFree();
   if(b.id==='prnext'){PR.i++;pressQ()}
   if(b.id==='prskip'||b.id==='prdone'){closePress(b.id==='prdone')}});
  const go=qs=>{if(!PR||PR.qs)return;PR.qs=qs||pcTpl(c);PR.ai=!!qs;pressQ()};
  aiReady(1500).then(()=>pcAI(c)).then(go).catch(()=>go(null));setTimeout(()=>{if(PR&&!PR.qs)go(null)},24000)}
 function pressQ(){const q=PR.qs[PR.i];if(!q)return pressEnd();
  $('#prq').innerHTML=`<div class="prc"><small>${esc(q.j||'Presse')} · question ${PR.i+1}/${PR.qs.length}${PR.ai?' · <b class="aib">IA</b>':''}</small><p class="prt">${esc(q.q)}</p>
- <div class="prfree"><textarea id="prtxt" rows="2" maxlength="400" placeholder="Réponds avec tes propres mots…"></textarea><div class="prfb">${SR?'<button class="chip" id="prmic" aria-label="Dicter">🎤 Dicter</button>':''}<button class="btn red" id="prsend">Répondre</button></div></div>
+ <div class="prfree"><textarea id="prtxt" rows="2" maxlength="4000" placeholder="Réponds avec tes propres mots…"></textarea><div class="prfb">${micB('prtxt','Parler')}<button class="btn red" id="prsend">Répondre</button></div></div>
  <small class="dim prsg">Ou choisis une suggestion :</small>
  <div class="pra">${q.r.map((a,i)=>`<button data-pa="${i}" style="--i:${i}"><em class="t-${a.ton}">${{confiant:'Confiant',prudent:'Prudent',provoc:'Provoc'}[a.ton]}</em>${esc(a.t)}</button>`).join('')}</div></div>`;sfx('tap')}
 function pressAns(i){const q=PR.qs[PR.i],a=q.r[i];if(!a||PR.ans[PR.i])return;pressTone(a.ton,q,i,null)}
@@ -2244,17 +2248,100 @@ function pressTone(ton,q,i,extra){const a={ton};PR.ans[PR.i]=a.ton;const c=PR.c;
  if(a.ton==='confiant'){const v=c.fav>=-2?.015:.01;pbAdd(v,0);mor(shuf(squad(S.me)).slice(0,2),1);fx='Le vestiaire apprécie la confiance du coach.'}
  else if(a.ton==='prudent'){pbAdd(.008,0);fx='Réponse maîtrisée, aucune polémique.'}
  else{pbAdd(.025,.02);const ti=extra&&extra.titre||q.ti;if(ti&&!PR.head)PR.head=ti;fx=`Tes joueurs sont galvanisés… mais ${c.op.n} est piqué au vif.`;sfx('braam')}
- $('#prq').querySelectorAll('[data-pa],#prsend,#prmic,#prtxt').forEach((b,j)=>{b.disabled=true;b.classList.toggle('pk',b.dataset.pa!=null&&+b.dataset.pa===i)});
+ $('#prq').querySelectorAll('[data-pa],#prsend,#prtxt').forEach((b,j)=>{b.disabled=true;b.classList.toggle('pk',b.dataset.pa!=null&&+b.dataset.pa===i)});
  {const f=$('#prq .prfree');if(f)f.remove()}$('#prq').insertAdjacentHTML('beforeend',`<div class="prfx">${extra?`<div class="prme"><small>Ta réponse · ton ${{confiant:'confiant',prudent:'prudent',provoc:'provocateur'}[ton]}${extra.ai?' · <b class="aib">IA</b>':''}</small><p>« ${esc(extra.txt)} »</p></div>${extra.rep?`<div class="prjr"><small>${esc(q.j||'Journaliste')}</small><p>${esc(extra.rep)}</p></div>`:''}`:''}<p>${esc(fx)}</p><button class="btn red" id="prnext">${PR.i+1<PR.qs.length?'Question suivante':'Terminer'}</button></div>`)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
-function toneLocal(t){const x=t.toLowerCase();const pv=/(écras|ecras|humili|détrui|detrui|aucune chance|on va les|ils vont|je m'en fiche|m'en fous|ridicule|nul|qui commande|leçon|lecon|trembl|souffrir|facile|aucun respect|plus forts|meilleurs que|pas peur)/.test(x),pr=/(respect|humble|difficile|match après match|match apres match|concentr|détail|detail|prudent|travail|on verra|pas de petit|calme|serein|patien|progress)/.test(x);
+/* ================= parler au micro (partout dans le jeu) ================= */
+const VOX={on:0,id:null,r:null};
+const VXM=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||navigator.maxTouchPoints>1;
+const VXS={prtxt:'#prsend',socta:'#socpub',xmtxt:'[data-xa="meet"][data-xv="free"]',xchin:'#xchs [data-xa="chs"]',ivtxt:'[data-ivfree]',tktxt:'[data-tkfree]'};
+const VX1=['msearch','cname','xnsn','xfnat'];
+const vxSend=id=>VXS[id]||(/^socc/.test(id)?`[data-scm="${id.slice(4)}"]`:null);
+const micB=(id,t)=>`<button type="button" class="chip vmic" data-vmic="${id}" aria-label="Parler au micro">🎤${t?' '+t:''}</button>`;
+const vxN=s=>s.toLowerCase().replace(/[.,;:!?…«»"]/g,'').replace(/\s+/g,' ').trim();
+const vxJ=(a,b)=>!a?b:!b?a:/[\s\n]$/.test(a)?a+b:a+' '+b;
+/* assemble les morceaux entendus ; les téléphones renvoient parfois la même phrase plusieurs fois */
+function vxRes(L){let o=[];for(const x of L){const t=(x[0]&&x[0].transcript||'').trim();if(!t)continue;
+  if(VXM&&o.length){const n=vxN(t),all=vxN(o.join(' ')),la=vxN(o[o.length-1]);if(all&&n.startsWith(all)){o=[t];continue}if(la&&n.startsWith(la)){o[o.length-1]=t;continue}}
+  o.push(t)}return o.join(' ')}
+function vxText(){let t=vxJ(VOX.base,VOX.ses);t=t.charAt(0).toUpperCase()+t.slice(1);if(VOX.one)t=t.replace(/[.!?…]+$/,'');return t}
+function vxPut(){const el=document.getElementById(VOX.id);if(!el)return false;let t=vxText();if(!t&&!VOX.heard)return true;if(t.length>VOX.max){t=t.slice(0,VOX.max);VOX.full=1}
+ if(el.value!==t){el.value=t;el.dispatchEvent(new Event('input',{bubbles:true}))}
+ if(el.tagName==='TEXTAREA'){el.style.height='auto';el.style.height=Math.min(el.scrollHeight+4,VXM?190:260)+'px';el.scrollTop=el.scrollHeight}return true}
+function vxStart(id){const el=document.getElementById(id);if(!el)return;
+ if(!SR){el.focus();vxMsg('Ce navigateur ne sait pas écouter le micro. Ouvre le jeu dans Safari ou Chrome, ou utilise le micro 🎤 de ton clavier.');return}
+ const one=VX1.includes(id);clearTimeout(VOX.mt);
+ Object.assign(VOX,{on:1,id,r:null,base:one?'':el.value.trim(),ses:'',cut:'',b0:'',one,max:el.maxLength>0?el.maxLength:4000,full:0,heard:0,began:0,fin:0,cb:null,fail:0,last:Date.now(),t0:Date.now(),s0:0,err:'',msg:'',mu:null,rt:null});
+ try{if(SND.ctx&&SND.ctx.state==='running')SND.ctx.suspend().catch(()=>{})}catch(e){}
+ vxRun();if(VOX.on){clearInterval(VOX.tk);VOX.tk=setInterval(vxTick,350);vxBar()}}
+function vxRun(){if(!VOX.on)return;VOX.rt=null;if(VOX.fin){vxDone();return}let r;
+ try{r=new SR();r.lang='fr-FR';r.interimResults=true;r.continuous=!VOX.one;r.maxAlternatives=1}catch(e){vxDone('Le micro n’est pas disponible ici.');return}
+ VOX.r=r;VOX.err='';VOX.s0=Date.now();VOX.live=0;const me=()=>VOX.on&&VOX.r===r;
+ r.onstart=()=>{if(me()){VOX.live=1;VOX.began=1;VOX.last=Date.now();vxBar()}};
+ r.onspeechstart=r.onsoundstart=()=>{if(me())VOX.last=Date.now()};
+ r.onresult=e=>{if(!me())return;const t=vxRes(e.results),o=VOX.ses;if(!t)return;VOX.last=Date.now();VOX.heard=1;VOX.fail=0;
+  if(VOX.cut&&vxN(t).startsWith(vxN(VOX.cut).slice(0,15))){VOX.base=VOX.b0;VOX.cut=''}
+  else if(VXM&&o.length>15&&t.length<o.length*.5&&!vxN(o).startsWith(vxN(t).slice(0,6))){VOX.b0=VOX.base;VOX.cut=o;VOX.base=vxJ(VOX.base,o)}
+  VOX.ses=t;if(!vxPut())vxDone();else if(VOX.full)vxDone('Message très long : la limite est atteinte. Tu peux l’envoyer.')};
+ r.onerror=e=>{if(me())VOX.err=e.error||'?'};
+ r.onend=()=>{if(me())vxEnd()};
+ try{r.start()}catch(e){VOX.err='start';vxEnd()}}
+function vxKeep(){VOX.base=vxJ(VOX.base,VOX.ses);VOX.ses='';VOX.cut=''}
+function vxEnd(){const er=VOX.err,n=Date.now(),got=!!VOX.ses;VOX.r=null;vxKeep();vxPut();
+ if(VOX.fin||VOX.one&&VOX.heard){vxDone();return}
+ if(er==='not-allowed'||er==='service-not-allowed'){vxDone(VOX.began?'Le micro s’est coupé. Ton texte est gardé : touche 🎤 pour continuer à parler.':'Le micro est bloqué. Autorise le micro pour ce site dans les réglages du navigateur, puis touche encore 🎤. Tu peux aussi utiliser le micro de ton clavier.');return}
+ if(er==='audio-capture'){vxDone('Aucun micro trouvé, ou il est déjà utilisé par une autre appli.');return}
+ if(er==='language-not-supported'){vxDone('La dictée en français n’est pas disponible sur ce téléphone. Utilise le micro de ton clavier.');return}
+ if(!got&&!VOX.re&&(er==='network'||er==='aborted'||er==='start'||n-VOX.s0<500))VOX.fail++;VOX.re=0;
+ if(VOX.fail>6){vxDone(er==='network'?'Pas de connexion internet pour la dictée. Ton texte est gardé.':'Le micro ne répond plus. Ton texte est gardé : touche 🎤 pour réessayer.');return}
+ VOX.rt=setTimeout(vxRun,VOX.fail?Math.min(2000,120*2**VOX.fail):40)}
+function vxStop(cb){if(!VOX.on){if(cb)cb();return}if(cb)VOX.cb=cb;if(VOX.fin)return;VOX.fin=1;vxBar();
+ if(!VOX.r||!VOX.live){clearTimeout(VOX.rt);vxKeep();vxDone();return}
+ const r=VOX.r;try{r.stop()}catch(e){}setTimeout(()=>{if(VOX.on&&VOX.fin&&VOX.r===r){vxKeep();vxDone()}},2500)}
+function vxDone(msg){if(!VOX.on)return;const r=VOX.r,cb=VOX.cb,id=VOX.id;vxKeep();vxPut();clearInterval(VOX.tk);clearTimeout(VOX.rt);VOX.on=0;VOX.r=null;VOX.cb=null;
+ if(r){r.onresult=r.onend=r.onerror=r.onstart=r.onspeechstart=r.onsoundstart=null;try{r.abort()}catch(e){}}
+ const el=document.getElementById(id);if(VOX.one&&VOX.heard&&el)el.dispatchEvent(new Event('change',{bubbles:true}));
+ if(SND.on&&SND.ctx){const p=SND.ctx.resume();if(p&&p.catch)p.catch(()=>{});if(VOX.mu)music(...VOX.mu)}
+ vxBar();if(msg)vxMsg(msg);if(cb)cb()}
+function vxTick(){if(!VOX.on)return;const el=document.getElementById(VOX.id);if(!el){vxDone();return}
+ if(VOX.heard)vxPut();const n=Date.now();
+ if(n-Math.max(VOX.last,VOX.t0)>180000&&!VOX.fin){vxDone('Plus rien entendu depuis 3 minutes : micro arrêté, ton texte est gardé.');return}
+ if(VOX.live&&VOX.r&&!VOX.fin&&n-Math.max(VOX.last,VOX.s0)>25000){VOX.re=1;const r=VOX.r;try{r.abort()}catch(e){}setTimeout(()=>{if(VOX.on&&VOX.r===r)vxEnd()},1200)}
+ vxBar()}
+function vxBar(){document.querySelectorAll('[data-vmic]').forEach(b=>{const o=!!VOX.on&&b.dataset.vmic===VOX.id;if(b.classList.contains('on')!==o)b.classList.toggle('on',o)});
+ let b=document.getElementById('vxb');if(!VOX.on){if(b&&!b.classList.contains('ms'))b.remove();return}
+ if(b&&b.classList.contains('ms')){b.remove();b=null}
+ if(!b){b=document.createElement('div');b.id='vxb';b.setAttribute('role','status');b.innerHTML='<i></i><span></span><button type="button" class="btn red" data-vfin="1">Terminer</button>';document.body.appendChild(b)}
+ const s=Math.floor((Date.now()-VOX.t0)/1000),t=VOX.fin?'Je finis d’écrire…':!VOX.began?(s>6?'Autorise le micro sur ton téléphone…':'J’ouvre le micro…'):`Je t’écoute · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`,e=b.children[1];if(e.textContent!==t)e.textContent=t}
+function vxMsg(m){let b=document.getElementById('vxb');if(b)b.remove();b=document.createElement('div');b.id='vxb';b.className='ms';b.setAttribute('role','alert');b.innerHTML=`<span>${esc(m)}</span><button type="button" class="chip" data-vok="1">OK</button>`;document.body.appendChild(b);clearTimeout(VOX.mt);VOX.mt=setTimeout(()=>{if(b.isConnected)b.remove()},9000)}
+window.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;const d=b.dataset,no=()=>{e.stopImmediatePropagation();e.preventDefault()};
+ if(d.vok){no();const x=document.getElementById('vxb');if(x)x.remove();return}
+ if(d.vfin){no();vxStop();return}
+ if(d.vmic){no();if(VOX.on){const same=VOX.id===d.vmic;if(same){vxStop();return}vxDone()}vxStart(d.vmic);return}
+ if(d.ivfree){if(VOX.on){no();vxStop(ivFree)}else{no();ivFree()}return}
+ if(d.tkfree){no();if(VOX.on)vxStop(tkFree);else tkFree();return}
+ if(VOX.on){const q=vxSend(VOX.id);if(q&&b.matches(q)){no();vxStop(()=>{const x=document.querySelector(q);if(x)x.click()})}}},true);
+document.addEventListener('input',e=>{if(!VOX.on||!e.isTrusted||e.target.id!==VOX.id)return;VOX.base=e.target.value;VOX.ses='';VOX.cut='';VOX.heard=1;VOX.re=1;if(VOX.r){const r=VOX.r;r.onresult=null;try{r.abort()}catch(x){}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&VOX.on&&VOX.began)vxDone('Micro arrêté quand tu as quitté le jeu. Ton texte est gardé.')});
+/* réponses libres : interview d'après-match et causerie */
+function vxTone(t){const x=t.toLowerCase().replace(/matchs? nuls?/g,'');
+ if(/(honte|inacceptable|pas suffisant|insuffisant|erreur|minable|lamentable|décev|decev|\bnuls?\b|réveill|reveill|bougez|pas assez|mal jou|colère|colere|trop facile)/.test(x))return'neg';
+ if(toneLocal(x)==='provoc')return'prov';
+ if(/(calme|patien|seren|serein|concentr|tranquille|analys|on verra|match après match|récup|recup|respir|restez|humble)/.test(x))return'calme';
+ if(/(bravo|fier|félicit|felicit|confiance|ensemble|crois|gagner|courage|super|magnifique|allez|continu|tout donn|capable|merci|excellent)/.test(x))return'pos';return''}
+const ivF=()=>`<div class="xfree"><textarea id="ivtxt" rows="2" maxlength="4000" placeholder="Ou réponds avec tes propres mots…"></textarea>${micB('ivtxt')}<button class="btn red" data-ivfree="1">Répondre</button></div>`;
+function ivFree(){const ta=$('#ivtxt'),t=ta?ta.value.trim():'';if(t.length<2){if(ta)ta.focus();return}const k=({neg:'crit',prov:'prov',pos:'eloge',calme:'calme'})[vxTone(t)]||'calme';
+ if(isI()){const v=iE().iv;if(!v||v.done)return;v.tx=t;iIvAns(k)}else{const v=X().iv;if(!v||v.done)return;v.rt={...(v.rt||{}),[k]:t};xIvAns(k)}}
+function tkFree(){const ta=$('#tktxt'),t=ta?ta.value.trim():'';if(t.length<2){if(ta)ta.focus();return}if(!LM||!LM.halt||LM.tkd)return;const k=({neg:'ton',prov:'enc',pos:'enc',calme:'calm'})[vxTone(t)]||'enc';vsTalk(k);sfx('tap');const f=$('#tkf');if(f)f.remove()}
+
+function toneLocal(t){const x=t.toLowerCase().replace(/matchs? nuls?/g,'').replace(/’/g,"'");const pv=/(écras|ecras|humili|détrui|detrui|aucune chance|on va les (?:battre|manger|écras|ecras|fum)|ils vont|je m'en fiche|m'en fous|ridicule|\bnuls?\b|qui commande|leçon|lecon|trembl|souffrir|facile|aucun respect|plus forts|meilleurs que|pas peur)/.test(x),pr=/(respect|humble|difficile|match après match|match apres match|concentr|détail|detail|prudent|travail|on verra|pas de petit|calme|serein|patien|progress)/.test(x);
  return pv?'provoc':pr?'prudent':'confiant'}
-function pressFree(){const q=PR.qs[PR.i],ta=$('#prtxt');if(!q||PR.ans[PR.i]||!ta)return;const txt=ta.value.trim().slice(0,400);if(txt.length<2){ta.focus();return}
+function pressFree(){const q=PR.qs[PR.i],ta=$('#prtxt');if(!q||PR.ans[PR.i]||!ta)return;const txt=ta.value.trim().slice(0,4000);if(txt.length<2){ta.focus();return}
  const b=$('#prsend');b.disabled=true;b.textContent='Le journaliste réfléchit…';const c=PR.c,ai=AI.s;
  const local=()=>({ton:toneLocal(txt),rep:pick([`Merci coach. On verra sur le terrain face à ${c.op.n}.`,'Message reçu. Vos supporters apprécieront.','Une réponse qui va faire parler…','Intéressant. Vos joueurs partagent-ils cet avis ?']),titre:null,ai:false});
  const fin=r=>{if(!PR||PR.ans[PR.i])return;pressTone(r.ton,q,-1,{txt,rep:r.rep,titre:r.titre,ai:r.ai})};
  if(!AI.on||!ai||AI.off||Date.now()<AI.cool){fin(local());return}
- const prompt=`Jeu vidéo de football, conférence de presse d'avant-match (fictive). Entraîneur de ${c.me.n}, match contre ${c.op.n} (${c.comp}).
+ const prompt=`Jeu vidéo de football, conférence de presse d'avant-match (fictive). Interrogé : ${pcName(c)}, match contre ${c.op.n} (${c.comp}).
 Faits réels (n'en invente aucun autre, pas de classement s'il n'est pas donné) :
 ${pcFacts(c)}
 Question du journaliste (${q.j||'presse'}) : « ${q.q} »
@@ -2265,14 +2352,12 @@ Réponse de l'entraîneur (écrite par le joueur) : « ${txt} »
 N'invente aucun fait de jeu (blessures, transferts, scores). Français.
 Réponds uniquement en JSON : {"ton":"","reaction":"","titre":""}`;
  aiCall(()=>ai.json(prompt,{modelTier:'default'}),15000).then(v=>{const ton=v&&['confiant','prudent','provoc'].includes(v.ton)?v.ton:toneLocal(txt);fin({ton,rep:(r=>r&&!pcBad(c,r)?r:local().rep)(String(v&&v.reaction||'').slice(0,260)),titre:ton==='provoc'?String(v&&v.titre||'').slice(0,90)||null:null,ai:true})}).catch(()=>fin(local()))}
-function pressMic(){if(!SR)return;const b=$('#prmic'),ta=$('#prtxt');try{const r=new SR();r.lang='fr-FR';r.interimResults=true;r.continuous=false;b.textContent='🎙️ Parle…';b.classList.add('on');
- r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;ta.value=t};r.onend=()=>{b.textContent='🎤 Dicter';b.classList.remove('on')};r.onerror=()=>{b.textContent='🎤 Indisponible';b.classList.remove('on')};r.start()}catch(e){b.textContent='🎤 Indisponible'}}
-function pressEnd(){const b=S.pb||{me:0,op:0};
+function pressEnd(){const b=pbGet()||{me:0,op:0};
  if(PR.head)news(`À la une : ${PR.head}`);else news(`Conférence de presse : ${S.clubs[S.me].n} se dit prêt avant d'affronter ${PR.c.op.n}.`);
  $('#prq').innerHTML=`<div class="prc"><small>Bilan de la conférence</small><p class="prt">${PR.head?esc('« '+PR.head+' »'):'Une conférence sans fausse note.'}</p>
  <div class="kpi" style="margin:12px 0"><div><b>+${(b.me*100).toFixed(1).replace('.',',')} %</b><span>Motivation de ton équipe</span></div><div><b>+${(b.op*100).toFixed(1).replace('.',',')} %</b><span>Motivation adverse</span></div></div>
- <button class="btn red play" id="prdone" style="width:100%">Aller au match</button></div>`;S.pc=S.si;save()}
-function closePress(play){PR=null;const o=$('#prov');if(o)o.remove();document.body.style.overflow='';if(S.pc!==S.si)S.pc=S.si;save();if(play)goMatch();else{anim=true;render()}}
+ <button class="btn red play" id="prdone" style="width:100%">Aller au match</button></div>`;if(isI())wPcEnd();else S.pc=S.si;save()}
+function closePress(play){if(isI())wPcEnd();PR=null;const o=$('#prov');if(o)o.remove();document.body.style.overflow='';if(!isI()&&S.pc!==S.si)S.pc=S.si;save();if(play)goMatch();else{anim=true;render()}}
 
 /* --- IA : actualités --- */
 const AI={s:undefined,on:true,off:false,cool:0,busy:false};
@@ -2700,7 +2785,7 @@ function socTr(p,from,to,fee){if(!S.cm)return;const me=S.clubs[S.me],inn=to===me
  socPost({a:'m2',t:`OFFICIEL ✍️ ${p.n} (${p.ovr}) ${inn?`rejoint ${to}`:`quitte ${from} pour ${to}`}${fee?` · ${fee}`:''}.`,img:{k:'tr',p:p.id,n:p.n,pos:p.pos,c:inn?S.me:(S.clubs.findIndex(c=>c.n===to))},l:lk,c:socCm(inn?'in':'out',{p:p.n.split(' ').slice(-1)[0],fee,lk},ri(3,5))})}
 function socWorld(t,k){if(!S.cm||R()>(k==='bo'||k==='cup'?1:.22))return;socPost({a:k==='tr'?'m2':k==='hat'?'m3':'m1',t,img:{k:'tx',q:t,tag:k==='bo'?'🏆 Ballon d’Or':k==='cup'?'🏆 Trophée':k==='hat'?'⚽ Triplé':k==='tr'?'💸 Mercato':k==='cri'?'⚠️ Crise':'Info',col:socAcc(k==='tr'?'m2':k==='hat'?'m3':'m1').c},l:Math.round(socLikes(1)*(1.2+R())),c:socCm(k==='cri'||k==='hat'?k:'wld',{lk:3000},ri(2,4))})}
 function socFeedFresh(){S.socN=0}
-function socPublish(){if(isI())iSync();const ta=$('#socta'),txt=ta?ta.value.trim().slice(0,300):'';if(txt.length<2){ta&&ta.focus();return}const pic=($('#socpic')||{}).value||'tx';
+function socPublish(){if(isI())iSync();const ta=$('#socta'),txt=ta?ta.value.trim().slice(0,4000):'';if(txt.length<2){ta&&ta.focus();return}const pic=($('#socpic')||{}).value||'tx';
  const ton=toneLocal(txt),res=(isI()?lastForm(S.me):S.myRes||[]).slice(-3).join(''),bad=/DD/.test(res),lk=socLikes((ton==='provoc'?1.4:1)*(bad?.8:1.1)),me=S.clubs[S.me];
  const post={...(isI()?{k:wKey(),dl:newsD()}:{}),a:'me',t:txt,img:{k:pic==='tx'?'tx':'ph',q:pic==='tx'?txt.slice(0,80):pic},l:lk,c:[],ton};socPost(post);const P2=S.soc[0];
  const wk=isI()?wKey():Math.floor(S.date/7);if(S.socW!==wk){S.socW=wk;if(ton==='confiant')S.fan=clamp((S.fan??60)+(bad?-1:1),0,100);else if(ton==='provoc'){S.fan=clamp((S.fan??60)+2,0,100);S.brd=clamp((S.brd??60)-1,0,100)}}
@@ -2737,11 +2822,11 @@ function socView(){const me=S.clubs[S.me],L=S.soc||[];socFeedFresh();const A=soc
   <b>${fmtK(P2.l+(P2.lk?1:0))} J’aime</b><p><b>${esc(x.h)}</b> ${esc(P2.t)}</p>
   ${P2.n>cm.length&&!open?`<button class="igm" data-sco="${P2.i}">Voir les ${fmtK(P2.n)} commentaires</button>`:''}
   ${cm.map(c=>`<p class="igcm"><b>${esc(c[0])}</b> ${esc(c[1])}${c[2]?` <small>${c[2]} ❤</small>`:''}</p>`).join('')}${P2.ai?'<small class="dim">Commentaires écrits par l’IA (supporters fictifs)</small>':''}
-  ${open?`<div class="row igrow"><input id="socc${P2.i}" maxlength="140" placeholder="Ajouter un commentaire…"><button class="chip gold2" data-scm="${P2.i}">Publier</button></div>`:''}</div></article>`};
+  ${open?`<div class="row igrow"><input id="socc${P2.i}" maxlength="1000" placeholder="Ajouter un commentaire…">${micB('socc'+P2.i)}<button class="chip gold2" data-scm="${P2.i}">Publier</button></div>`:''}</div></article>`};
  return `<div class="sec-h st"><h2>Réseaux</h2><button class="btn" data-tab="home">‹ Accueil</button></div>
  <div class="igsts st">${st}</div>
- <section class="card st igcomp"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${av('me')}<b>${esc(A.h)}</b></div><textarea id="socta" maxlength="300" rows="2" placeholder="Écris un message à tes supporters…"></textarea>
- <div class="row" style="justify-content:space-between;align-items:center"><select id="socpic"><option value="tx">Texte seul</option><option value="ent">Photo : entraînement</option><option value="ves">Photo : vestiaire</option><option value="sta">Photo : stade</option></select><button class="btn red" id="socpub">Publier</button></div>
+ <section class="card st igcomp"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${av('me')}<b>${esc(A.h)}</b></div><textarea id="socta" maxlength="4000" rows="2" placeholder="Écris un message à tes supporters…"></textarea>
+ <div class="row" style="justify-content:space-between;align-items:center"><select id="socpic"><option value="tx">Texte seul</option><option value="ent">Photo : entraînement</option><option value="ves">Photo : vestiaire</option><option value="sta">Photo : stade</option></select><span class="row" style="gap:8px">${micB('socta','Parler')}<button class="btn red" id="socpub">Publier</button></span></div>
  <p class="hint" style="margin:6px 0 0">Tes posts font réagir les supporters (humeur actuelle : ${Math.round(S.fan??60)} %). Un message provocateur les enflamme mais agace la ${isI()?'fédération':'direction'}. Toutes les publications sont inventées par le jeu.</p></section>
  <div class="igfeed">${L.length?L.map(card).join(''):'<p class="dim st">Le fil se remplira après tes matchs, tes transferts et les grandes infos du foot.</p>'}</div>`}
 let SOCO=null;
@@ -3067,7 +3152,7 @@ function mktViewC(){
  const L=S.cm&&!S.unemp?xFilter(me,q):S.pl.filter(p=>p.club!==S.me&&!(S.cm&&p.loan&&p.loan.f===S.me)&&(mkt==='T'||p.pos===mkt)&&(!q||p.n.toLowerCase().includes(q)||(p.club>=0&&S.clubs[p.club].n.toLowerCase().includes(q)))).sort((a,b)=>b.ovr-a.ovr).slice(0,60);
  return `<div class="sec-h st"><h2>Marché</h2><span class="val" style="font-size:17px">${money(me.bud)}</span></div>
  ${mktTop()}
- <input type="search" id="msearch" class="st" value="${esc(mq)}" placeholder="Chercher un joueur ou un club…" autocomplete="off" style="margin-bottom:10px">
+ <div class="vrow st" style="margin-bottom:10px"><input type="search" id="msearch" value="${esc(mq)}" placeholder="Chercher un joueur ou un club…" autocomplete="off">${micB('msearch')}</div>
  <div class="row st" style="margin-bottom:12px">${[['T','Tous'],['G','Gardiens'],['D','Défenseurs'],['M','Milieux'],['A','Attaquants']].map(([k,l])=>`<button class="chip ${mkt===k?'on':''}" data-mkt="${k}">${l}</button>`).join('')}</div>
  ${S.cm&&!S.unemp?xFiltHTML():''}
  <div class="list card st" id="mlist" style="padding:6px 12px">${mktRows(L,me)}</div>
@@ -3618,7 +3703,7 @@ function tfBox(){const F=tacFit(S.me);if(!F.length)return `<p class="hint st" st
 /* ================= Phase 13 : mode Monde (sélectionneur) ================= */
 const WFULL=['cq','fr','cc','wq','frw','wc'];
 const WSTG={cq:'Élim. continentales',fr:'Amicaux',cc:'Championnat continental',wq:'Élim. CM',frw:'Préparation',wc:'Coupe du Monde'};
-let WPA=null,WLAST=null;
+let WLAST=null;
 function wE(){if(!isI()||!S)return null;if(!S.w){const me=S.clubs[S.me];S.w={rep:clamp(Math.round(25+((me.tier||65)-60)*1.6),10,80),conf:62,fan:60,cap:[],rsv:[],prep:null,pc:null,elo:S.clubs.map(c=>Math.round(1300+((c.tier||60)-60)*14)),obj:null,aw:[],ext:[],med:[],ben:{},off:[],sack:0,co:{},ev:0,m0:0}}
  const W=S.w;if(!W.m0){W.m0=1;S.pl.forEach(p=>{if(p.mor==null)p.mor=p.club===S.me?66:58})}return W}
 function wKey(){return S&&S.cp?`${S.season}:${S.pi}:${S.cp.day}`:''}
@@ -3721,7 +3806,8 @@ function wPow(ci,o){if(!o||!S)return o;
   if(ci===S.me){const xi=S.clubs[ci].xi.map(P).filter(Boolean);if(xi.length){const m=xi.reduce((s,p)=>s+(p.mor==null?60:p.mor),0)/xi.length,f=1+clamp((m-60)/1000,-.03,.03);o.att*=f;o.mid*=f;o.def*=f}
    const ids=new Set(S.clubs[ci].xi);const cb=ids.has(W.cap[0])?1.01:ids.has(W.cap[1])||ids.has(W.cap[2])?1.005:1;o.att*=cb;o.mid*=cb;o.def*=cb;
    if(W.prep&&W.prep.key===k&&W.prep.op===op){if(W.prep.k==='weak'){o.att*=1.03}else if(W.prep.k==='blo'){o.def*=1.04;o.att*=.98}}}
-  else if(ci===op){if(W.prep&&W.prep.key===k&&W.prep.op===op&&W.prep.k==='star')o.att*=.96;if(W.pc&&W.pc.key===k&&W.pc.k==='x'){o.att*=1.015;o.mid*=1.015;o.def*=1.015}}}
+  else if(ci===op){if(W.prep&&W.prep.key===k&&W.prep.op===op&&W.prep.k==='star')o.att*=.96;if(W.pb&&W.pb.key===k){const g=1+W.pb.op;o.att*=g;o.mid*=g;o.def*=g}}
+  if(ci===S.me&&W.pb&&W.pb.key===k){const g=1+W.pb.me;o.att*=g;o.mid*=g;o.def*=g}}
  if(NT&&S.ntm&&ci>=NT.base){const N=S.ntm,k=ntKeyX(NT.x),op=NT.base+NT.base+1-S.me;
   if(ci===S.me){const cap=NT.cap;if(cap!=null&&S.clubs[ci].xi.includes(cap)){o.att*=1.01;o.mid*=1.01;o.def*=1.01}
    if(N.prep&&N.prep.key===k){if(N.prep.k==='weak')o.att*=1.03;else if(N.prep.k==='blo'){o.def*=1.04;o.att*=.98}}}
@@ -3734,19 +3820,50 @@ function wPrepBox(opN,sq,cur,attr){const A=wAnaly(sq),WN={def:'défense',mid:'mi
  const O=[['star',`Neutraliser ${A.star?A.star.n.split(' ').slice(-1)[0]:'leur star'}`,'Marquage serré : -4 % d’attaque adverse'],['weak',`Attaquer leur ${WN[A.weak]}`,'Jeu orienté vers leur point faible : +3 % d’attaque'],['blo','Bloc compact et contres','+4 % de défense, -2 % d’attaque']];
  return `<div class="wprep"><p style="margin:0 0 6px"><b>Analyse de ${esc(opN)}</b> · star : ${A.star?`<b>${esc(A.star.n)}</b> (${A.star.ovr})`:'—'} · point faible : <b>${WN[A.weak]}</b> · défense ${Math.round(A.ln.def)} · milieu ${Math.round(A.ln.mid)} · attaque ${Math.round(A.ln.att)}</p>
  <div class="wpg">${O.map(([k,t,x])=>`<button class="chip ${cur===k?'on':''}" ${attr}="${k}"><b>${esc(t)}</b>${k===rec?' <em>conseillé</em>':''}<small>${esc(x)}</small></button>`).join('')}</div></div>`}
-/* --- conférence de presse (mode Monde) --- */
-function wPressQs(){const op=wOpp();if(op==null)return[];const me=S.clubs[S.me],o=S.clubs[op],fav=wExp(op)>=.55,st=[...squad(op)].sort((a,b)=>b.ovr-a.ovr)[0],ms=[...squad(S.me)].sort((a,b)=>b.ovr-a.ovr)[0],last=wMyRows(S.cp).slice(-1)[0];
- const Q=[fav?`${me.n} est favori face à ${o.n}. Ce statut vous pèse-t-il ?`:`Personne ne vous voit battre ${o.n}. Avez-vous une chance ?`,
-  st?`Comment comptez-vous arrêter ${st.n} ?`:`Que savez-vous de votre adversaire ?`];
- if(last){const h=last[0]===S.me,x=h?last[2]:last[3],y=h?last[3]:last[2];Q.push(x<y?`Après la défaite ${x}-${y}, le vestiaire doute-t-il ?`:`Après ce ${x}-${y}, quel est l’état d’esprit du groupe ?`)}else if(ms)Q.push(`${ms.n} est-il à 100 % pour ce match ?`);return Q.slice(0,3)}
-const WPA_T=[['c','Confiant'],['p','Prudent'],['x','Provocateur']];
-function wPressHTML(){const Q=wPressQs();return `<p style="margin:0;color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:12px">CONFÉRENCE DE PRESSE</p><h2 style="margin:4px 0 10px">Avant ${esc(S.clubs[wOpp()].n)}</h2>
- ${Q.map((q,i)=>`<div class="card" style="padding:10px;margin-bottom:8px"><p style="margin:0 0 8px"><b>${esc(q)}</b></p><div class="row" style="gap:6px">${WPA_T.map(([k,l])=>`<button class="chip ${WPA&&WPA[i]===k?'on':''}" data-wpa="${i}:${k}">${l}</button>`).join('')}</div></div>`).join('')}
- <p class="hint">Confiant : les supporters et le groupe s’enflamment, mais une défaite coûtera plus cher. Prudent : la fédération apprécie. Provocateur : ton groupe est remonté, l’adversaire aussi.</p>
- <div class="row" style="justify-content:center"><button class="btn red" data-wpd="1" ${WPA&&WPA.filter(Boolean).length>=Q.length?'':'disabled'}>Terminer la conférence</button></div>`}
-function wPressDone(){const W=wE(),Q=wPressQs();if(!WPA||WPA.filter(Boolean).length<Q.length)return;const c={c:0,p:0,x:0};WPA.forEach(k=>k&&c[k]++);const k=Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];
- const sq=squad(S.me);if(k==='c'){W.fan=clamp(W.fan+3,0,100);sq.forEach(p=>p.mor=clamp(p.mor+2,5,100));W.conf=clamp(W.conf+1,0,100)}else if(k==='p'){W.conf=clamp(W.conf+2,0,100)}else{W.fan=clamp(W.fan+5,0,100);sq.forEach(p=>p.mor=clamp(p.mor+3,5,100));W.conf=clamp(W.conf-2,0,100)}
- W.pc={key:wKey(),k};news(`Conférence de presse : ton discours ${k==='c'?'confiant':k==='p'?'prudent':'provocateur'} fait réagir avant ${S.clubs[wOpp()].n}.`);WPA=null;save()}
+/* --- conférence de presse des sélections : même salle, mêmes réponses libres que les clubs --- */
+/* pays avec leur article : « le Maroc », « face aux Pays-Bas » */
+const NA0=/^(Cuba|Haïti|Israël|Singapour|Malte|Chypre|Madagascar|Oman|Bahreïn|Saint-|Sainte-|Andorre|Djibouti|Maurice|Curaçao|Taïwan|Taipei|Hong Kong|Porto Rico|Sao Tomé|São Tomé|Gibraltar|Macao|Aruba|Montserrat|Anguilla|Guam|Antigua|Vanuatu|Tahiti)/,NAP=/^(États-Unis|Etats-Unis|Pays-Bas|Émirats|Philippines|Comores|Fidji|Maldives|Îles|Samoa|Seychelles|Bahamas|Bermudes|Tonga)/,NAM=/^(Mexique|Mozambique|Cambodge|Zimbabwe|Suriname|Belize|Pays de Galles)$/;
+const natA=n=>NA0.test(n)?n:NAP.test(n)?'les '+n:/^[AEIOUYÉÈÊÎÔ](?!émen)/i.test(n)&&!/^Y/.test(n)?'l’'+n:NAM.test(n)?'le '+n:/^(Sierra|RD Congo|Bosnie|Trinité)/.test(n)||/e$/.test(n.split(/[ -]/)[0])?'la '+n:'le '+n;
+const natF=n=>{const a=natA(n);return'face '+(a.startsWith('le ')?'au '+a.slice(3):a.startsWith('les ')?'aux '+a.slice(4):'à '+a)};
+const pcName=c=>c.intl?`le sélectionneur (${c.me.n})`:`l'entraîneur de ${c.me.n}`;
+function pbGet(){if(!isI())return S.pb;const W=wE();return W.pb&&W.pb.key===wKey()?W.pb:null}
+function wPcCtx(){const f=myFixture(),cp=S.cp;if(!f||!cp||NT)return null;const W=wE(),me=S.clubs[S.me],oi=f[0]===S.me?f[1]:f[0],op=S.clubs[oi],nt=cp.solo?soNt(cp,f[0]):cp.k==='cc'||cp.k==='wc';
+ const sq=squad(S.me),inj=sq.filter(p=>p.inj).map(p=>p.n),sus=sq.filter(p=>p.sus).map(p=>p.n),R0=wMyRows(cp),o=r=>{const h=r[0]===S.me;return{o:S.clubs[h?r[1]:r[0]],gf:h?r[2]:r[3],ga:h?r[3]:r[2],pw:r[5]!=null?(h?r[5]>r[6]:r[6]>r[5]):null}},M=R0.map(o),last=M[M.length-1]||null;
+ const ser=M.slice(-5).map(m=>m.gf>m.ga||m.pw?'V':m.gf<m.ga||m.pw===false?'D':'N').join(''),hh=M.filter(m=>m.o.i===oi).pop();
+ const gi=cp.ph==='g'||cp.gr.length&&cp.day<gmd(cp)?myGroup(cp):-1,T=gi>=0?gtable(cp,gi):[],mr=T.find(r=>r.c===S.me),pos=mr&&mr.j?T.indexOf(mr)+1:null,or=T.find(r=>r.c===oi),opos=pos&&or?T.indexOf(or)+1:null;
+ const ok=sq.filter(p=>!p.inj&&!p.sus).sort((a,b)=>b.ovr-a.ovr),top=[...ok].sort((a,b)=>(b.g||0)-(a.g||0))[0],star=top&&M.length&&(top.g||0)>=2?top:ok[0],their=squad(oi).filter(p=>!p.inj).sort((a,b)=>b.ovr-a.ovr)[0];
+ return{intl:1,W,me,op:{...op,i:oi},home:!nt&&f[0]===S.me,nt,star,starG:M.length&&star?star.g||0:0,their,inj,sus,pos,opos,pts:mr?mr.pts:0,gd:mr?mr.bp-mr.bc:0,rec:mr?`${mr.v}V ${mr.n}N ${mr.d}D`:'',played:M.length,left:gi>=0?gmd(cp)-cp.day:0,
+  fav:me.tier-op.tier,ko:cp.ph==='k',comp:`${cp.t} · ${curRound(cp)}`,cup:cp.t,q:cp.sq,po:cp.po,ser,last,h2h:hh?{gf:hh.gf,ga:hh.ga,cur:1}:null,first:!M.length,pre:[],riv:iRiv(f[0],f[1]),obj:W.obj&&W.obj.t||'aller le plus loin possible'}}
+function wPcFacts(c){const F=[`Match de sélections nationales : ${c.comp}, ${c.nt?'sur terrain neutre':c.home?'à domicile':'à l\'extérieur'} contre ${c.op.n}.`];
+ if(c.first)F.push(`C'est le tout premier match de ${c.me.n} dans cette compétition.`);if(c.pos)F.push(`Classement du groupe : ${c.me.n} ${c.pos}e (${c.pts} pts, ${c.rec})${c.opos?`, ${c.op.n} ${c.opos}e`:''}. Matchs de groupe restants : ${c.left}.`);else F.push('Aucun classement à citer.');
+ if(c.ko)F.push('Match à élimination directe.');if(c.ser)F.push(`Résultats dans la compétition, du plus ancien au plus récent : ${c.ser}.`);if(c.last)F.push(`Dernier match : ${c.last.gf}-${c.last.ga} contre ${c.last.o.n}.`);if(c.h2h)F.push(`Match aller contre ${c.op.n} : ${c.h2h.gf}-${c.h2h.ga}.`);
+ F.push(`Rapport de force (niveau) : ${c.me.n} ${c.me.tier}, ${c.op.n} ${c.op.tier}.`);if(c.star)F.push(`Joueur vedette : ${c.star.n}${c.starG?`, ${c.starG} but(s) dans la compétition`:''}.`);if(c.their)F.push(`Joueur à surveiller chez ${c.op.n} : ${c.their.n}.`);
+ F.push(`Blessés : ${c.inj.slice(0,3).join(', ')||'aucun'}. Suspendus : ${c.sus.slice(0,3).join(', ')||'aucun'}. Objectif de la fédération : ${c.obj}.`);if(c.riv)F.push(`C'est un derby : ${c.riv}.`);return F.join('\n')}
+function wPcTpl(c){const A=(con,pru,pro)=>[{t:con,ton:'confiant'},{t:pru,ton:'prudent'},{t:pro,ton:'provoc'}],op=c.op.n,oa=natA(op),of=natF(op),Q=[],s=n=>n>1?'s':'';
+ if(c.riv)Q.push({q:`C’est ${c.riv} contre ${oa}. Que représente ce match pour tout le pays ?`,r:A('Tout. On va offrir cette victoire à notre peuple.','C’est un match spécial, mais il faudra garder la tête froide.',`On va rappeler à tout le monde qui est le patron.`),ti:`Avant ${c.me.s}–${c.op.s} : « On va leur rappeler qui est le patron »`});
+ Q.push(c.fav>2?{q:`Vous êtes clairement favoris ${of}. Ce statut vous pèse ?`,r:A('Non, on l’assume. On veut gagner avec la manière.','Il n’y a plus de petite équipe, on doit rester humbles.','Favoris ? On va surtout leur montrer qui commande.'),ti:`${c.me.n} : « On va leur montrer qui commande »`}
+  :c.fav<-2?{q:`Tout le monde voit ${oa} gagner. Vous croyez à l’exploit ?`,r:A('Oui. On a les armes pour les faire tomber.','On va jouer notre carte, sans se mettre de pression.','Les pronostics, je m’en fiche. Ils vont souffrir.'),ti:`« Ils vont souffrir » : le sélectionneur met le feu avant ${op}`}
+  :{q:`Un match très équilibré s’annonce contre ${oa}. Où se fera la différence ?`,r:A('Dans l’intensité. On sera prêts.','Sur les détails, les coups de pied arrêtés, la concentration.','Dans la tête. Et on est plus forts dans la tête.'),ti:`${c.me.n} se dit « plus fort dans la tête »`});
+ if(c.first)Q.push({q:`C’est votre premier match : ${c.cup}. Votre groupe est-il prêt ?`,r:A('Oui, les joueurs ont très bien travaillé, on a hâte.','Un premier match est toujours piégeux, on verra sur le terrain.','Prêts ? Ce sont les autres qui devraient s’inquiéter.'),ti:`${c.me.n} prévient tout le monde dès le début`});
+ else{const l=c.last,sc=`${l.gf}-${l.ga}`,k=c.ser.slice(-1);Q.push(k==='V'?{q:`Vous venez de battre ${natA(l.o.n)} (${sc}). Comment rester concentrés ?`,r:A('La victoire fait du bien, on veut enchaîner.','On a déjà tourné la page, seul le prochain match compte.','On a fait le travail, et ce n’est que le début.'),ti:`${c.me.n} : « Ce n’est que le début »`}
+  :k==='D'?{q:`Après la défaite contre ${natA(l.o.n)} (${sc}), qu’est-ce qui doit changer ?`,r:A('Rien de grave, on va réagir dès ce match.','On a analysé nos erreurs, il faut être plus rigoureux.','Je ne vais pas faire le procès de mes joueurs devant vous.'),ti:`Après le ${sc}, le sélectionneur recadre la presse`}
+  :{q:`Match nul contre ${natA(l.o.n)} (${sc}) la dernière fois. Frustré ?`,r:A('Un peu, mais on a montré de bonnes choses.','Un point reste un point, on avance.','Frustré ? On aurait dû gagner, tout le monde l’a vu.'),ti:`${c.me.n} « aurait dû gagner »`})}
+ if(c.ko)Q.push({q:c.po?'Une place se joue sur ces barrages. Que dites-vous à vos joueurs ?':'C’est un match à élimination directe. Que dites-vous à vos joueurs ?',r:A('Qu’on a tout pour passer. On joue pour gagner.','De rester calmes, ça peut se jouer aux tirs au but.','Qu’on n’est pas venus pour faire du tourisme.'),ti:`${c.me.n} « pas venu pour faire du tourisme »`});
+ if(/VVV$/.test(c.ser))Q.push({q:'Trois victoires de suite. Comment garder cette dynamique ?',r:A('En continuant à travailler, la confiance est là.','En ne regardant que le prochain match.','En gardant la faim : on veut tout gagner.'),ti:`${c.me.n} affiche ses ambitions`});
+ else if(/DD$/.test(c.ser))Q.push({q:'Deux défaites de suite… Votre place est-elle menacée ?',r:A('Non, le groupe est avec moi et on va réagir.','Je comprends les critiques, on doit faire mieux.','Je ne réponds pas à ce genre de question.'),ti:'Ambiance tendue en conférence de presse'});
+ if(c.pos&&c.left)Q.push({q:`Vous êtes ${c.pos===1?'premiers':c.pos+'es'} du groupe avec ${c.pts} point${s(c.pts)}, et il reste ${c.left} match${s(c.left)}. Votre calcul ?`,r:A('Pas de calcul : on joue pour finir premiers.','On avance match après match, on comptera à la fin.','Les autres peuvent sortir la calculatrice, pas nous.'),ti:`${c.me.n} : « Les autres peuvent sortir la calculatrice »`});
+ if(c.inj.length)Q.push({q:`${c.inj[0]} est à l’infirmerie. Comment compenser son absence ?`,r:A('Le groupe est large, d’autres vont saisir leur chance.','C’est une perte, on va adapter notre plan.','Ce n’est pas une excuse. On a assez de qualité.'),ti:`Sans ${c.inj[0]}, ${c.me.n} refuse les excuses`});
+ if(c.sus.length)Q.push({q:`${c.sus[0]} est suspendu. Qui va le remplacer ?`,r:A('J’ai confiance en tous mes joueurs, vous verrez.','On a travaillé plusieurs solutions à l’entraînement.','Vous le saurez en même temps que l’adversaire.'),ti:`${c.me.n} garde le secret sur sa composition`});
+ if(c.star)Q.push(c.starG?{q:`${c.star.n} a déjà marqué ${c.starG} but${s(c.starG)}. Que représente-t-il pour vous ?`,r:A('Il est décisif, on compte sur lui.','C’est un joueur important, mais le collectif passe avant tout.','Trouvez-moi mieux à son poste, je vous attends.'),ti:`« Trouvez-moi mieux que ${c.star.n} »`}
+  :{q:`Tout le pays attend beaucoup de ${c.star.n}. Que lui demandez-vous ?`,r:A('D’être lui-même, il peut faire la différence.','De servir l’équipe, comme tout le monde.','De rappeler à tout le monde qui il est.'),ti:`${c.me.n} met ${c.star.n} au défi`});
+ if(c.their)Q.push({q:`Comment comptez-vous arrêter ${c.their.n} ?`,r:A('On a un plan pour lui, les joueurs le connaissent.','En défendant tous ensemble, on ne l’arrêtera pas seul.','La vraie question, c’est comment eux vont nous arrêter.'),ti:`« Comment vont-ils nous arrêter ? », demande le sélectionneur`});
+ if(c.h2h)Q.push({q:`Au match aller contre ${oa}, c’était ${c.h2h.gf}-${c.h2h.ga}. Cela vous sert de référence ?`,r:A(c.h2h.gf>=c.h2h.ga?'Oui, on sait comment leur faire mal.':'Oui, et on a envie de prendre notre revanche.','Chaque match est différent, on repart de zéro.',c.h2h.gf>c.h2h.ga?'Ils s’en souviennent sûrement mieux que nous.':'On leur doit quelque chose. Ils vont le sentir.'),ti:`Avant ${c.me.s}–${c.op.s}, le ton monte`});
+ if(!c.nt)Q.push({q:c.home?`Vous recevez ${oa} devant votre public. Que peut apporter le stade ?`:`Vous vous déplacez pour jouer contre ${oa}. Comment aborder ce match ?`,r:A(c.home?'Notre peuple va nous porter, on veut lui offrir la victoire.':'Avec ambition, on y va pour gagner.',c.home?'Le public nous aide, mais c’est sur le terrain que ça se joue.':'Avec sérieux, il faudra être solides.',c.home?'Chez nous, c’est nous qui décidons.':'Leur stade ne nous fait pas peur.'),ti:c.home?'« Chez nous, c’est nous qui décidons »':`${c.me.n} « pas impressionné » avant son déplacement`});
+ Q.push({q:`La fédération vous a fixé un objectif : ${c.obj.charAt(0).toLowerCase()+c.obj.slice(1)}. Est-ce réaliste ?`,r:A('Oui, et on peut même viser plus haut.','On avance match après match, on fera le bilan à la fin.','L’objectif ? Je suis là pour tout gagner.'),ti:'Le sélectionneur veut « tout gagner »'});
+ const first=Q[0],rest=shuf(Q.slice(1)).slice(0,2);return[first,...rest].map(q=>({...q,r:shuf(q.r),j:pick(['Le Quotidien du Foot','Radio Tribune','Canal Stade','Onze Hebdo','But & Filets','Le Vestiaire TV'])}))}
+function wPcEnd(){const W=wE(),c={confiant:0,prudent:0,provoc:0};if(W.pc&&W.pc.key===wKey())return;(PR&&PR.ans||[]).forEach(k=>k&&c[k]++);const n=c.confiant+c.prudent+c.provoc,k=n?({confiant:'c',prudent:'p',provoc:'x'})[Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]]:'';W.pc={key:wKey(),k};
+ if(!k)return;const f=n/3,up=d=>squad(S.me).forEach(p=>p.mor=clamp((p.mor==null?60:p.mor)+Math.round(d*f),5,100));if(k==='c'){W.fan=clamp(W.fan+3*f,0,100);up(2);W.conf=clamp(W.conf+f,0,100)}else if(k==='p')W.conf=clamp(W.conf+2*f,0,100);else{W.fan=clamp(W.fan+5*f,0,100);up(3);W.conf=clamp(W.conf-2*f,0,100)}
+ W.fan=Math.round(W.fan);W.conf=Math.round(W.conf)}
 /* --- vues --- */
 function wHomeCard(){const W=wE(),cp=S.cp,me=S.me,rows=wMyRows(cp),gf=rows.reduce((s,r)=>s+(r[0]===me?r[2]:r[3]),0),ga=rows.reduce((s,r)=>s+(r[0]===me?r[3]:r[2]),0),gi=myGroup(cp),sq=squad(me),inj=sq.filter(p=>p.inj).length,sus=sq.filter(p=>p.sus);
  const res=rows.slice(-5).map(r=>{const h=r[0]===me,x=h?r[2]:r[3],y=h?r[3]:r[2],w=x>y||(x===y&&r[5]!=null&&(h?r[5]>r[6]:r[6]>r[5])),l=x<y||(x===y&&r[5]!=null&&!w);return `<span class="wres ${w?'V':l?'D':'N'}" title="${esc(S.clubs[h?r[1]:r[0]].n)} ${x}-${y}">${w?'V':l?'D':'N'}</span>`}).join('');
@@ -3829,9 +3946,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
    else if(squad(me).length>=26){toast('Liste pleine (26 joueurs max). Retire quelqu’un d’abord.');return stop()}
    p.club=me;p.mor=clamp((p.mor||60)+8,5,100);W.rsv=W.rsv.filter(x=>x!==p.id);fixXI(me);sfx('coin');save();render();return stop()}
   if(d.wprep){W.prep={key:wKey(),k:d.wprep,op:wOpp()};sfx('tap');save();render();return stop()}
-  if(d.wpress){WPA=[];openSheet('wps',wPressHTML());return stop()}
-  if(d.wpa){const[i,k]=d.wpa.split(':');(WPA||(WPA=[]))[+i]=k;const s=$('#wps .fsheet');if(s)s.innerHTML='<button class="x" data-shx aria-label="Fermer">✕</button>'+wPressHTML();sfx('tap');return stop()}
-  if(d.wpd){wPressDone();const o=$('#wps');if(o)o.remove();anim=true;render();return stop()}
+  if(d.wpress){openPress();return stop()}
   if(d.woff){wTake(+d.woff);S.end=null;advanceI();save();anim=true;tab='home';render();window.scrollTo(0,0);return stop()}
   if(d.call&&wLocked()){toast('Liste verrouillée pendant la phase finale : passe par un réserviste pour remplacer un blessé.');return stop()}
   if(d.unc){const p=P(+d.unc);if(p&&wLocked()&&!p.inj){toast('Liste verrouillée : tu ne peux retirer qu’un joueur blessé.');return stop()}
@@ -4410,7 +4525,7 @@ function xFiltHTML(){const F=XMF,n=F.n||0,ch=(k,v,l,cur)=>`<button class="chip $
  <label>Note <span><input type="number" inputmode="numeric" data-xf="omin" value="${F.omin}" min="40" max="99"> à <input type="number" inputmode="numeric" data-xf="omax" value="${F.omax}" min="40" max="99"></span></label>
  <label>Prix max (M€, 0 = sans limite) <span><input type="number" inputmode="decimal" data-xf="pmax" value="${F.pmax}" min="0"></span></label>
  <label>Championnat <span><select data-xf="lg"><option value="-1">Tous</option>${S.lgs.map((l,i)=>`<option value="${i}" ${F.lg===i?'selected':''}>${esc(l.n)}</option>`).join('')}</select></span></label>
- <label>Nationalité <span><input type="text" data-xf="nat" value="${esc(F.nat)}" placeholder="ex. France"></span></label></div>
+ <label>Nationalité <span><input type="text" id="xfnat" data-xf="nat" value="${esc(F.nat)}" placeholder="ex. France">${micB('xfnat')}</span></label></div>
  <div class="row" style="gap:6px;margin-top:8px">${[['','Tous'],['libre','Libres'],['tl','À vendre'],['pret','Prêt possible'],['jeune','21 ans et moins'],['pre','Pré-contrat possible'],['suivi','Suivis']].map(([v,l])=>ch('mfst',v,l,F.st)).join('')}<button class="chip ${F.ct?'on':''}" data-xa="mfct">Fin de contrat cette saison</button></div>
  <div class="row" style="gap:6px;margin-top:8px"><span class="dim" style="font-size:13px;align-self:center">Trier par</span>${[['ovr','Note'],['age','Âge'],['prix','Prix'],['val','Valeur']].map(([v,l])=>ch('mfso',v,l,F.so)).join('')}<button class="chip" data-xa="mfr">Réinitialiser</button></div>`:''}
  <p class="dim" style="margin:8px 0 0;font-size:13px">${n} joueur${n>1?'s':''} trouvé${n>1?'s':''}${n>80?' (80 premiers affichés)':''}${xHid()?' · les notes en plage sont des estimations : supervise un joueur pour connaître sa vraie note':''}.</p></section>`}
@@ -4553,7 +4668,7 @@ function xTrHTML(){const T=(S.trl||[]).filter(t=>t[5]!=null).slice().reverse(),m
 /* ---------- médias ---------- */
 function xMedView(){const x=X(),iv=x.iv,me=S.clubs[S.me];
  const ivc=iv&&!iv.done&&S.date-iv.d<=4?`<section class="card st"><div class="sec-h"><h3>Interview d’après-match</h3><span class="obj">${esc(iv.cn)} · ${iv.f}-${iv.g}</span></div><p class="dim" style="margin:0 0 6px">${esc(XJ[iv.j].n)} · ${esc(XJ[iv.j].m)}${iv.ai?' · <b class="aib">IA</b>':''}</p>
-  ${iv.q&&iv.q!=='…'?`<p style="font-size:17px;margin:0 0 10px">« ${esc(iv.q)} »</p><div class="xiv">${XIVA.map(([k,l,t])=>`<button class="btn" data-xa="iva" data-xv="${k}"><b>${l}</b><small>${esc(iv.rt&&iv.rt[k]||t)}</small></button>`).join('')}</div><button class="chip" data-xa="iva" data-xv="ref" style="margin-top:8px">Refuser l’interview</button>`
+  ${iv.q&&iv.q!=='…'?`<p style="font-size:17px;margin:0 0 10px">« ${esc(iv.q)} »</p><div class="xiv">${XIVA.map(([k,l,t])=>`<button class="btn" data-xa="iva" data-xv="${k}"><b>${l}</b><small>${esc(iv.rt&&iv.rt[k]||t)}</small></button>`).join('')}</div>${ivF()}<button class="chip" data-xa="iva" data-xv="ref" style="margin-top:8px">Refuser l’interview</button>`
   :iv.q==='…'?'<p class="dim">Le journaliste prépare sa question…</p>':`<button class="btn red" data-xa="ivq">Répondre au journaliste</button> <button class="chip" data-xa="iva" data-xv="ref">Refuser l’interview</button>`}</section>`
   :iv&&iv.done&&S.date-iv.d<=4?`<section class="card st"><h3>Interview d’après-match</h3><p style="margin:0">« ${esc(iv.q||'')} »</p><p class="dim" style="margin:6px 0 0">${iv.a==='ref'?'Tu as refusé de répondre.':'Ta réponse : '+esc((iv.rt&&iv.rt[iv.a])||XIVA.find(a=>a[0]===iv.a)[2])} · ${esc(iv.fx||'')}</p></section>`:'';
  const jr=XJ.map((J,i)=>{const r=xJr(i),c=xJCred(i);return `<div class="offr"><span class="ell"><b>${esc(J.n)}</b> <small class="dim">${esc(J.m)} · ${esc(J.t)}${c!=null?` · rumeurs vérifiées : ${c} %`:''}</small><div class="acbar" style="margin-top:4px"><i style="width:${50+r}%;background:${r>=10?'var(--green)':r<=-10?'var(--red)':'var(--gold)'}"></i></div></span><small style="white-space:nowrap">${r>=20?'Très bonne':r>=5?'Bonne':r>-5?'Neutre':r>-20?'Tendue':'Hostile'}</small></div>`}).join('');
@@ -4569,7 +4684,7 @@ function xMeetCard(){if(!xOn())return'';const x=X(),cr=xCrisis(),cd=x.mt&&S.date
  return `<section class="card st xmeet ${cr?'cr':''}" style="margin-bottom:12px"><div class="sec-h"><h3>Réunion d’équipe</h3><span class="obj" style="${cr?'color:var(--red)':''}">${cr?'Situation de crise':'Groupe stable'}</span></div>
  <p class="dim" style="margin:0 0 8px">${cr?`L’équipe traverse une mauvaise passe (série : ${(S.myRes||[]).slice(-5).join(' ')||'–'} · cohésion ${Math.round(V.h)} %). Une réunion peut tout changer… ou aggraver les choses.`:'Tu peux réunir le groupe pour faire passer un message. L’effet est plus fort en période de crise.'}${cap?` Capitaine : ${esc(cap.n)} (leadership ${attrs(cap).lea}/20).`:''}</p>
  ${cd?`<p class="dim" style="margin:0">Prochaine réunion possible le ${fmtD(x.mt+14,{day:'numeric',month:'long'})}.</p>${x.mlast?`<p style="margin:6px 0 0">${esc(x.mlast)}</p>`:''}`:`<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn" data-xa="meet" data-xv="resp">Prendre mes responsabilités</button><button class="btn" data-xa="meet" data-xv="exig">Exiger une réaction</button><button class="btn" data-xa="meet" data-xv="cal">Rassurer le groupe</button><button class="btn" data-xa="meet" data-xv="cad">Laisser parler les cadres</button></div>
- <div class="xfree"><textarea id="xmtxt" rows="2" placeholder="Ou écris ton propre discours au groupe…"></textarea><button class="btn red" data-xa="meet" data-xv="free">Parler au groupe</button></div>`}</section>`}
+ <div class="xfree"><textarea id="xmtxt" rows="2" maxlength="4000" placeholder="Ou écris ton propre discours au groupe…"></textarea>${micB('xmtxt')}<button class="btn red" data-xa="meet" data-xv="free">Parler au groupe</button></div>`}</section>`}
 function xMeetApply(dh,dm,txt){const V=vsE(),x=X();V.h=clamp(V.h+dh,0,100);squad(S.me).forEach(p=>vsAdd(p,dm+(R()-.5)));x.mt=S.date;x.mlast=txt+` (cohésion ${dh>=0?'+':''}${Math.round(dh)}, moral ${dm>=0?'+':''}${Math.round(dm)})`;vsLog('Réunion d’équipe : '+txt);news(`Réunion d’équipe à ${S.clubs[S.me].n} : ${txt}`);sfx('tap');save();anim=false;render()}
 function xMeet(k){if(!xOn())return;const x=X();if(x.mt&&S.date-x.mt<14)return;const cr=xCrisis(),cap=vsCap(),lea=cap?attrs(cap).lea:8,M=manEnsure(),rep=M?M.rep:40;
  if(k==='resp')return xMeetApply(cr?6:2,cr?4:1,'Tu prends tes responsabilités devant le groupe. Les joueurs apprécient ta franchise.');
@@ -4584,13 +4699,13 @@ function xMeetFree(t,cr){const ai=AI.s,ctx=`Situation : ${cr?'crise':'groupe sta
  if(!AI.on||!ai||AI.off||Date.now()<AI.cool)return done(xLocalTone(t)+(cr&&R()<.3?1:0));
  toast('Le groupe écoute ton discours…');
  aiCall(()=>ai.json(`Jeu vidéo de football (fiction). L'entraîneur de ${S.clubs[S.me].n} réunit ses joueurs. ${ctx}
-Son discours : « ${t.slice(0,600)} »
+Son discours : « ${t.slice(0,4000)} »
 Évalue comment un vestiaire professionnel réagirait à ce discours dans cette situation (sincérité, pertinence, ton). Réponds uniquement en JSON : {"reaction":"une phrase qui décrit la réaction du groupe","note":0} avec note entière de -3 (désastreux) à 3 (excellent).`,{modelTier:'default'}),20000).then(v=>{done(+(v&&v.note)||0,v&&String(v.reaction||'').slice(0,200),true)}).catch(()=>done(xLocalTone(t)))}
 function xChatHTML(id){const p=P(id),x=X(),H=x.ch[id]||[],o=vsP(p);
  return `<h2 style="margin:0 0 4px">Discussion · ${esc(p.n)}</h2><p class="dim" style="margin:0 0 10px">${p.pos} · ${p.age} ans · ${esc(vsRole(p))} · moral <b style="color:${vsCol(o.m)}">${vsLab(o.m).toLowerCase()}</b> · contrat juin ${ctOf(p)}${AI.on&&AI.s&&!AI.off?' · réponses générées par l’IA':' · réponses du jeu (IA coupée ou indisponible)'}</p>
  <div class="xchat" id="xchl">${H.length?H.map(m=>`<div class="xm ${m.w==='me'?'xa':'xb'}"><p>${esc(m.t)}</p>${m.e?`<small>${m.e>0?'Moral +'+m.e:'Moral '+m.e}</small>`:''}</div>`).join(''):`<p class="dim" style="text-align:center">Parle à ${esc(p.n.split(' ')[0])} de son temps de jeu, de son contrat, de sa forme…</p>`}${XCH&&XCH.wait===id?'<div class="xm xb"><p>…</p></div>':''}</div>
  <div class="row" style="gap:6px;margin:8px 0">${['Comment tu te sens ?','Parlons de ton temps de jeu','Parlons de ton contrat','Je compte sur toi','Je ne suis pas satisfait de toi'].map(q=>`<button class="chip" data-xa="chq" data-xv="${id}" data-xq="${esc(q)}">${q}</button>`).join('')}</div>
- <div class="xfree"><input id="xchin" type="text" placeholder="Écris ton message…" autocomplete="off"><button class="btn red" data-xa="chs" data-xv="${id}">Envoyer</button></div>`}
+ <div class="xfree"><textarea id="xchin" rows="1" maxlength="4000" placeholder="Écris ton message…"></textarea>${micB('xchin')}<button class="btn red" data-xa="chs" data-xv="${id}">Envoyer</button></div>`}
 function xChatOpen(id){const p=P(id);if(!p||p.club!==S.me)return;openSheet('xchs',xChatHTML(id))}
 function xChatRe(id){const el=$('#xchs .fsheet');if(el){el.innerHTML=`<button class="x" data-shx aria-label="Fermer">✕</button>`+xChatHTML(id);const l=$('#xchl');if(l)l.scrollTop=l.scrollHeight}}
 function xChatLocal(p,t){const s=t.toLowerCase(),o=vsP(p),role=vsRole(p),st=o.s.length?o.s.filter(v=>v>=1).length:0,low=o.m<45,first=p.n.split(' ')[0];
@@ -4600,7 +4715,7 @@ function xChatLocal(p,t){const s=t.toLowerCase(),o=vsP(p),role=vsRole(p),st=o.s.
  if(/nul|mauvais|décevant|decevant|pas satisfait|pas au niveau|insuffisant/.test(s))return /Professionnel|Leader|Détermin|Ambitieux/i.test(persoOf(p))?['Vous avez raison, je vais travailler plus dur.',1]:['Je ne suis pas d’accord. Je donne tout à chaque entraînement.',-3];
  if(/partir|vendre|transfert|départ/.test(s))return low?['Honnêtement, un départ serait peut-être la meilleure solution pour tout le monde.',-1]:['Partir ? Je suis bien ici, je ne veux pas changer de club.',-2];
  return [low?`Ça ne va pas très fort en ce moment, coach.`:`Tout va bien, coach. ${first} est prêt.`,1]}
-function xChatSend(id,txt){const p=P(id),x=X();if(!p||!txt||XCH&&XCH.wait)return;txt=txt.slice(0,300);const H=x.ch[id]||(x.ch[id]=[]);H.push({w:'me',t:txt});
+function xChatSend(id,txt){const p=P(id),x=X();if(!p||!txt||XCH&&XCH.wait)return;txt=txt.slice(0,4000);const H=x.ch[id]||(x.ch[id]=[]);H.push({w:'me',t:txt});
  const cb=x.cb[id]&&S.date-x.cb[id].d<7?x.cb[id]:(x.cb[id]={d:S.date,s:0});
  const apply=(rep,e)=>{e=clamp(Math.round(+e||0),-4,4);const room=e>0?Math.max(0,8-cb.s):Math.max(-8-cb.s,e);const eff=e>0?Math.min(e,room):e<0?Math.max(e,room<0?room:e):0;cb.s+=eff;if(eff)vsAdd(p,eff);H.push({w:'pl',t:rep,e:eff});x.ch[id]=H.slice(-14);XCH=null;save();xChatRe(id);const s=$('#xchs');if(!s)render()};
  const ai=AI.s;if(!AI.on||!ai||AI.off||Date.now()<AI.cool){const[r,e]=xChatLocal(p,txt);return apply(r,e)}
@@ -4656,7 +4771,7 @@ function xDirView(){const x=X(),me=S.clubs[S.me],O=XOT[x.own.t],b=Math.round(S.b
  <p class="hint" style="margin:6px 0 0">Chaque niveau d’installation coûte aussi un peu d’entretien chaque semaine.</p></section>
  <section class="card st" style="margin-top:12px"><div class="sec-h"><h3>Nouveau stade</h3><span class="obj">${esc(clubVen(S.me).st)} · ${myCap().toLocaleString('fr-FR')} places</span></div>
  ${x.ns?`<p style="margin:0">Construction de <b>${esc(x.ns.name)}</b> (${x.ns.cap.toLocaleString('fr-FR')} places) : livraison prévue pour la saison ${x.ns.y}-${String((x.ns.y+1)%100).padStart(2,'0')}.</p>${x.loan?`<p class="dim" style="margin:6px 0 0">Emprunt : ${money(x.loan.w)} par semaine pendant encore ${x.loan.left} semaines.</p>`:''}`
- :`<p class="dim" style="margin:0 0 8px">Construire un nouveau stade prend deux saisons. Le club paie 25 % tout de suite, le reste est emprunté et remboursé chaque semaine sur 10 saisons. La direction doit avoir au moins 55 % de confiance.</p><input id="xnsn" type="text" value="${esc(me.n.split(' ').slice(-1)[0])} Arena" maxlength="40" style="margin-bottom:8px">
+ :`<p class="dim" style="margin:0 0 8px">Construire un nouveau stade prend deux saisons. Le club paie 25 % tout de suite, le reste est emprunté et remboursé chaque semaine sur 10 saisons. La direction doit avoir au moins 55 % de confiance.</p><div class="vrow" style="margin-bottom:8px"><input id="xnsn" type="text" value="${esc(me.n.split(' ').slice(-1)[0])} Arena" maxlength="40">${micB('xnsn')}</div>
  <div class="row" style="gap:6px;flex-wrap:wrap">${xNsOpts().map((o,i)=>`<button class="chip" data-xa="ns" data-xv="${i}" ${b<55||me.bud<o.cost*.25?'disabled':''}>${o.cap.toLocaleString('fr-FR')} places · ${money(o.cost)} (${money(r1(o.cost*.25))} d’apport)</button>`).join('')}</div>`}
  ${x.loan&&!x.ns?`<p class="dim" style="margin:6px 0 0">Emprunt du stade : ${money(x.loan.w)} par semaine pendant encore ${x.loan.left} semaines.</p>`:''}</section>
  ${RV.length?`<section class="card st" style="margin-top:12px"><h3>Rivalités</h3>${RV.map(c=>{const r=x.dh[c.i]||{v:0,n:0,d:0};return `<div class="offr"><span class="ell">${crest(c,20)} <b>${esc(c.n)}</b> <small class="dim">${esc(xRivName(c.i))}</small></span><small style="white-space:nowrap">${r.v} V · ${r.n} N · ${r.d} D</small></div>`}).join('')}<p class="hint" style="margin:6px 0 0">Les derbys comptent double pour les supporters et la direction, et les médias en parlent toute la semaine.</p></section>`:''}`}
@@ -5025,15 +5140,16 @@ function iEnd(){const x=iE(),cp=S.cp,W=S.w,E=S.end;if(!x||!E)return;iSync();if(c
 /* --- interview --- */
 const IVA=[['eloge','Féliciter les joueurs','« Je suis fier d’eux, ils ont tout donné. »'],['crit','Pointer les erreurs','« Ce n’est pas suffisant, on doit faire mieux. »'],['prov','Piquer l’adversaire','« Ils ont beaucoup parlé. Le terrain a répondu. »'],['calme','Rester calme','« On analyse, on récupère et on avance. »']];
 function iIvQ(v){const o=iPl(v.op);return v.dby?(v.w?`Vous gagnez ${v.dby} contre ${o} ! Un mot pour vos supporters ?`:v.l?`Perdre ${v.dby} contre ${o}, ça fait mal. Que dites-vous aux supporters ?`:`Match nul dans ${v.dby}. Content ou frustré ?`):v.w?(v.f-v.g>=3?`${v.f}-${v.g} contre ${o} : votre équipe a-t-elle passé un cap ?`:`Victoire contre ${o}. Qu’est-ce qui a fait la différence ?`):v.l?`Défaite ${v.f}-${v.g} contre ${o}. Comment l’expliquez-vous ?`:`Match nul ${v.f}-${v.g} contre ${o} : content ou frustré ?`}
-function iIvCard(){const v=iE().iv;if(!v||v.k!==wKey())return'';const J=XJ[v.j];return `<section class="card st rsec rsoc" style="margin-bottom:12px"><div class="sec-h"><h3>Interview d’après-match</h3><span class="dim" style="font-size:12px">${esc(J.n)} · ${esc(J.m)}</span></div><p style="margin:0 0 10px;font-size:16px"><b>${esc(iIvQ(v))}</b></p>${v.done?`<p style="margin:0">${v.a==='ref'?'Tu as refusé de répondre.':esc(IVA.find(a=>a[0]===v.a)[2])}</p><p class="hint" style="margin:6px 0 0">${esc(v.fx)}</p>`:`<div class="xiv">${IVA.map(a=>`<button class="btn" data-ix="iv:${a[0]}"><b>${a[1]}</b><small>${a[2]}</small></button>`).join('')}</div><button class="chip" data-ix="iv:ref" style="margin-top:8px">Refuser l’interview</button>`}</section>`}
+function iIvCard(){const v=iE().iv;if(!v||v.k!==wKey())return'';const J=XJ[v.j];return `<section class="card st rsec rsoc" style="margin-bottom:12px"><div class="sec-h"><h3>Interview d’après-match</h3><span class="dim" style="font-size:12px">${esc(J.n)} · ${esc(J.m)}</span></div><p style="margin:0 0 10px;font-size:16px"><b>${esc(iIvQ(v))}</b></p>${v.done?`<p style="margin:0">${v.a==='ref'?'Tu as refusé de répondre.':esc(ivT(v,v.a))}</p><p class="hint" style="margin:6px 0 0">${esc(v.fx)}</p>`:`<div class="xiv">${IVA.map(a=>`<button class="btn" data-ix="iv:${a[0]}"><b>${a[1]}</b><small>${a[2]}</small></button>`).join('')}</div>${ivF()}<button class="chip" data-ix="iv:ref" style="margin-top:8px">Refuser l’interview</button>`}</section>`}
+const ivT=(v,a)=>v.tx?`« ${v.tx} »`:IVA.find(q=>q[0]===a)[2];
 function iIvAns(a){const x=iE(),v=x.iv,W=S.w;if(!v||v.done)return;const xi=S.clubs[S.me].xi.map(P).filter(Boolean),J=XJ[v.j],jr=d=>x.jr[v.j]=clamp((x.jr[v.j]||0)+d,-50,50);
  if(a==='eloge'){xi.forEach(p=>iMor(p,v.l?2:3));jr(1);v.fx='Les joueurs apprécient ton soutien : le moral monte.'}
  else if(a==='crit'){if(v.l){W.conf=clamp(W.conf+2,0,100);xi.forEach(p=>iMor(p,R()<.5?2:-3));v.fx='La fédération aime ton exigence. Certains joueurs l’ont mal pris.'}else{xi.forEach(p=>iMor(p,-3));v.fx='Le groupe ne comprend pas cette critique : le moral baisse.'}jr(J.t==='critique'?4:1)}
  else if(a==='prov'){W.fan=clamp(W.fan+(v.dby?5:3),0,100);W.conf=clamp(W.conf-2,0,100);jr(J.t==='sensationnaliste'?5:1);v.fx='Les supporters adorent. La fédération aurait préféré moins de bruit.'}
  else if(a==='calme'){W.conf=clamp(W.conf+1,0,100);jr(2);v.fx='Réponse sage : la fédération apprécie.'}
  else{jr(-6);W.fan=clamp(W.fan-2,0,100);v.fx=`${J.n} n’a pas aimé ton refus et le fait savoir.`}
- v.a=a;v.done=1;if(a!=='ref'){iSync();iSoc({a:'mn',t:`Le sélectionneur de ${iPl(S.me)} : ${IVA.find(q=>q[0]===a)[2]}`,img:{k:'tx',q:IVA.find(q=>q[0]===a)[2],tag:J.m},l:socLikes(.9),c:socCm(a==='prov'?'provoc':a==='calme'?'prudent':'confiant',{lk:900},3)})}
- news(a==='ref'?`Le sélectionneur refuse de répondre à ${J.m}.`:`${J.m} : ${IVA.find(q=>q[0]===a)[2]}`);iCoh();sfx('tap');save();const b=$('#rbody');if(b&&LM&&LM.rep)b.innerHTML=repBody(LM.rep);else{anim=false;render()}}
+ v.a=a;v.done=1;if(a!=='ref'){iSync();iSoc({a:'mn',t:`Le sélectionneur de ${iPl(S.me)} : ${ivT(v,a)}`,img:{k:'tx',q:ivT(v,a).slice(0,90),tag:J.m},l:socLikes(.9),c:socCm(a==='prov'?'provoc':a==='calme'?'prudent':'confiant',{lk:900},3)})}
+ news(a==='ref'?`Le sélectionneur refuse de répondre à ${J.m}.`:`${J.m} : ${ivT(v,a)}`);iCoh();sfx('tap');save();const b=$('#rbody');if(b&&LM&&LM.rep)b.innerHTML=repBody(LM.rep);else{anim=false;render()}}
 function iRepHTML(RP){const x=S.w&&S.w.x;if(!x||!x.dl||NT)return'';return `<section class="card st rsec"><div class="sec-h"><h3>Réactions</h3></div><div class="gaus">${gauge('Supporters',S.w.fan,x.dl[0])}${gauge('Fédération',S.w.conf,x.dl[1])}${gauge('Vestiaire',Math.round(x.co),x.dl[2])}</div></section>${iIvCard()}`}
 function iSocRep(){const L=(S.soc||[]).filter(p=>p.k===wKey()&&p.a!=='m1').slice(0,8).filter(p=>['fan','mn','j1','j2'].includes(p.a)||p.a[0]==='p').filter(p=>!(p.img&&p.img.k==='tx')).slice(0,4);if(!L.length)return wMedHTML();return `<section class="card st rsec rsoc"><h3 style="margin:0 0 6px">Après-match sur les réseaux</h3><div class="igmg">${L.map(socMini).join('')}</div><p class="hint" style="margin:4px 0 0">Publications inventées par le jeu.</p></section>`}
 /* --- profil du sélectionneur (gardé entre toutes les parties) --- */
