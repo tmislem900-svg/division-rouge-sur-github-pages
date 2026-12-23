@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Division Rouge</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%226%22 y=%226%22 width=%22188%22 height=%22188%22 rx=%2244%22 fill=%22#111%22/%3E%3Ctext x=%2262%22 y=%22138%22 text-anchor=%22middle%22 font-size=%22100%22 font-weight=%22900%22 font-style=%22italic%22 fill=%22#fff%22 font-family=%22Inter Tight,Arial Black,Arial,sans-serif%22%3ED%3C/text%3E%3Ctext x=%22136%22 y=%22138%22 text-anchor=%22middle%22 font-size=%22100%22 font-weight=%22900%22 font-style=%22italic%22 fill=%22#e0283f%22 font-family=%22Inter Tight,Arial Black,Arial,sans-serif%22%3ER%3C/text%3E%3Cpath d=%22M114 36 L84 164%22 stroke=%22#e3a93b%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Division Manager</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%226%22 y=%226%22 width=%22188%22 height=%22188%22 rx=%2244%22 fill=%22#111%22/%3E%3Ctext x=%2262%22 y=%22138%22 text-anchor=%22middle%22 font-size=%22100%22 font-weight=%22900%22 font-style=%22italic%22 fill=%22#fff%22 font-family=%22Inter Tight,Arial Black,Arial,sans-serif%22%3ED%3C/text%3E%3Ctext x=%22136%22 y=%22138%22 text-anchor=%22middle%22 font-size=%22100%22 font-weight=%22900%22 font-style=%22italic%22 fill=%22#e0283f%22 font-family=%22Inter Tight,Arial Black,Arial,sans-serif%22%3EM%3C/text%3E%3Cpath d=%22M114 36 L84 164%22 stroke=%22#e3a93b%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Division Rouge"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0a09">
+<meta name="apple-mobile-web-app-title" content="Division Manager"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0a09">
 <meta name="claude:search" content="Jeu de gestion de club de football animé : on choisit un vrai club de Ligue 1, Premier League, LaLiga ou Serie A, on règle l'effectif, la formation et le style de jeu, on recrute, puis on vit les matchs en direct avec joueurs qui courent, passes, tirs et célébrations de but. Écran d'accueil animé avec projecteurs et musique, style sombre rouge et doré façon motion design. Proche d'un football manager sur mobile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -814,7 +814,7 @@ html{overflow-x:clip}
 <body>
 <canvas id="bg"></canvas>
 <div id="app"><p style="padding:24px">Chargement…</p></div>
-<div id="wipe"><b>DIVISION ROUGE</b></div>
+<div id="wipe"><b>DIVISION MANAGER</b></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1034,8 +1034,8 @@ function sfx(k){if(!SND.on||!ac())return;const c=SND.ctx,t=c.currentTime;
  if(k==='champ'){braam(t);[523,659,784,1047].forEach((fr,i)=>osc('triangle',fr,t+.3+i*.15,1.6,.08))}}
 function crowd(on){if(!SND.ctx)return;if(on&&AMB.g)AMB.g.gain.linearRampToValueAtTime(.08,SND.ctx.currentTime+1);if(on&&SND.on&&!SND.crowd){const c=SND.ctx,s=c.createBufferSource();s.buffer=noiseBuf();s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=650;f.Q.value=.45;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05,c.currentTime+1.5);s.connect(f).connect(g).connect(c.destination);s.start();SND.crowd={s,g}}
  if(!on&&SND.crowd){const{s,g}=SND.crowd,t=SND.ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.6);s.stop(t+.7);SND.crowd=null}}
-/* logo Division Rouge (monogramme D/R) */
-function logoI(sz,cls){return `<svg class="drlogo ${cls||''}" width="${sz}" height="${sz}" viewBox="0 0 200 200" aria-label="Division Rouge" role="img"><rect x="6" y="6" width="188" height="188" rx="44" fill="#111" stroke="rgba(227,169,59,.35)" stroke-width="4"/><text x="62" y="138" text-anchor="middle" font-size="100" font-weight="900" font-style="italic" fill="#fff" font-family="Inter Tight,Arial Black,Arial,sans-serif">D</text><text x="136" y="138" text-anchor="middle" font-size="100" font-weight="900" font-style="italic" fill="#e0283f" font-family="Inter Tight,Arial Black,Arial,sans-serif">R</text><path d="M114 36 L84 164" stroke="#e3a93b" stroke-width="9" stroke-linecap="round"/></svg>`}
+/* logo Division Manager (monogramme D/M) */
+function logoI(sz,cls){return `<svg class="drlogo ${cls||''}" width="${sz}" height="${sz}" viewBox="0 0 200 200" aria-label="Division Manager" role="img"><rect x="6" y="6" width="188" height="188" rx="44" fill="#111" stroke="rgba(227,169,59,.35)" stroke-width="4"/><text x="62" y="138" text-anchor="middle" font-size="100" font-weight="900" font-style="italic" fill="#fff" font-family="Inter Tight,Arial Black,Arial,sans-serif">D</text><text x="136" y="138" text-anchor="middle" font-size="100" font-weight="900" font-style="italic" fill="#e0283f" font-family="Inter Tight,Arial Black,Arial,sans-serif">M</text><path d="M114 36 L84 164" stroke="#e3a93b" stroke-width="9" stroke-linecap="round"/></svg>`}
 /* musique du jeu : mélodie originale (snd/melodie.mp3) */
 const AMBS=[['melodie','Activée'],['off','Coupée']];
 const AMB={k:'melodie',buf:{},ld:{},g:null,nodes:[],timer:null,vol:.5};
@@ -1162,22 +1162,22 @@ function crewSVG(c1,c2){const k={c1,c2};
 function menuView(){const sn=latestN(),sv=sn?meta(sn):null,c=sv?{n:sv.n,s:sv.s,c1:sv.c1,c2:sv.c2,conf:sv.conf}:{c1:'#e0283f',c2:'#ffffff'},nn=sv?Math.min(9,sv.news.length):0;
  const mb=(id,ic,lb,sub,right,i)=>`<button class="mb2" id="${id}" style="--i:${i}"><span class="ic">${svgI(ic)}</span><span class="lb">${lb}${sub?`<small>${sub}</small>`:''}</span>${right||'<span></span>'}</button>`;
  let mp='';
- if(mmodal==='set')mp=`<div class="mpanel" id="mp"><div class="panel"><h2 style="font-size:30px">Réglages</h2><p class="dim">Division Rouge · version 6.4</p>
+ if(mmodal==='set')mp=`<div class="mpanel" id="mp"><div class="panel"><h2 style="font-size:30px">Réglages</h2><p class="dim">Division Manager · version 6.4</p>
   <div class="row" style="justify-content:space-between;margin-top:16px"><span style="font-weight:700">Son</span><button class="chip ${SND.on?'on':''}" id="sndm">${SND.on?'Activé':'Coupé'}</button></div><div class="row" style="justify-content:space-between;margin-top:10px;align-items:flex-start;flex-wrap:wrap;gap:6px"><span style="font-weight:700">Musique</span><span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${AMBS.map(a=>`<button class="chip ${AMB.k===a[0]?'on':''}" data-amb="${a[0]}">${a[1]}</button>`).join('')}</span></div>
   <div class="row" style="justify-content:space-between;margin-top:10px"><span style="font-weight:700">Actus et conférences par l'IA</span><button class="chip ${AI.on?'on':''}" id="aim">${AI.on?'Activées':'Coupées'}</button></div>
   <p class="hint" style="margin-top:4px">Quand c'est activé, Claude rédige des brèves d'actualité après tes matchs et les questions des journalistes. Si l'IA n'est pas disponible, le jeu utilise ses propres textes.</p>
   <p class="hint">Accueil : Kylian Mbappé (Real Madrid), Erling Haaland (Manchester City), Ousmane Dembélé (PSG). Photos détourées, réunies et retouchées (montage), sous licence CC BY-SA 4.0 : <a href="https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_against_M%C3%A1laga,_match_valid_for_the_third_round_of_La_Liga_on_August_30,_2026.png" style="color:var(--gold)">Jester77aa08</a>, <a href="https://commons.wikimedia.org/wiki/File:ManCity20240722-031_(cropped).jpg" style="color:var(--gold)">Hameltion</a>, <a href="https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped)_2.jpg" style="color:var(--gold)">Bryan Berlin</a> (Wikimedia Commons). Jeu de fan non officiel, sans lien avec ces joueurs ni leurs clubs.</p>
   <p class="hint">Mode international (Coupe du Monde, CAN, Euro, Copa América, Coupe d'Asie, Gold Cup) : 181 sélections, joueurs réels d'après les listes publiées sur Wikipédia (dernier rassemblement et appels récents, décembre 2026). Notes : base EA SPORTS FC 27 (ea.com) ; les joueurs absents de FC 27 ont une note estimée (~). Drapeaux : flag-icons (licence MIT). Cartes : Natural Earth (domaine public) via world-atlas.</p>
-  <p class="hint">Musique : composition originale créée pour Division Rouge.</p>
+  <p class="hint">Musique : composition originale créée pour Division Manager.</p>
   <p class="hint">Mode carrière : 19 championnats et 325 clubs (plus 123 clubs de divisions inférieures françaises et anglaises, présents en Coupe de France et en FA Cup), effectifs et notes d'après EA SPORTS FC 27 (ea.com). Couleurs réelles, écussons simplifiés (pas de logos officiels). Photos des stades : Wikimedia Commons (licences libres, auteur indiqué sous chaque photo). Les parties sont sauvegardées dans ce navigateur (3 emplacements).</p>
   <div class="row" style="justify-content:flex-end"><button class="btn" data-mclose>Fermer</button></div></div></div>`;
  if(mmodal==='news')mp=`<div class="mpanel" id="mp"><div class="panel"><h2 style="font-size:30px">Actualités</h2>${sv?`<p class="dim" style="display:flex;gap:8px;align-items:center">${crest(c,22)} ${esc(c.n)} · ${esc(sv.sub)}</p><ul class="news">${sv.news.map(newsLi).join('')}</ul>`:'<p class="dim">Lance une carrière pour recevoir les actus de ton club.</p>'}
   <div class="row" style="justify-content:flex-end"><button class="btn" data-mclose>Fermer</button></div></div></div>`;
  return `<div class="home ${gated?'':'go'}">
- <div class="bw" aria-hidden="true"><span>DIVISION</span><span>ROUGE</span></div>
+ <div class="bw" aria-hidden="true"><span>DIVISION</span><span>MANAGER</span></div>
  <div class="streaks" aria-hidden="true"><i style="--c:#e0283f;top:18%;--d:0s"></i><i style="--c:#b0186b;top:34%;--d:-2.3s"></i><i style="--c:#e3a93b;top:70%;--d:-4.1s;height:2px"></i><i style="--c:#e0283f;top:88%;--d:-5.5s;height:2px"></i></div>
  <div class="dots" aria-hidden="true"></div>${logoI(46,'lgmark')}<span class="ver">v6.4 · 2.0</span><p class="credit">Photos modifiées : Jester77aa08, Bryan Berlin, Hameltion · CC BY-SA 4.0 · Wikimedia Commons</p>
- <div class="stage"><div class="crew2" aria-hidden="true"><span class="pw ptr" style="--i:0"><img src="img/trio.webp" alt=""></span></div><h1 class="lg2"><b>DIVISION</b><b class="r"><span>ROUGE</span></b></h1></div>
+ <div class="stage"><div class="crew2" aria-hidden="true"><span class="pw ptr" style="--i:0"><img src="img/trio.webp" alt=""></span></div><h1 class="lg2"><b>DIVISION</b><b class="r"><span>MANAGER</span></b></h1></div>
  <div class="menu2">
  ${sv?mb('cont','play','Continuer',esc(c.n)+' · '+esc(sv.sub),crest(c),0):''}
  ${mb('new','user','Mode carrière','19 championnats · LDC, Europa, Conference, coupes','',1)}
